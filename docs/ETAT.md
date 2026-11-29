@@ -8,6 +8,10 @@ Ce fichier est une photographie. L'historique des lots vit dans Git (`git log -p
 
 Dans le profil, web et natif, le portrait est un grand rond avec deux boutons ronds posés sur son bord. Le « + » citron, en bas à droite, ouvre un menu : choisir une photo, prendre une photo (téléphone et web tactile), choisir un avatar. La poubelle, en bas à gauche, ramène aux initiales ; rien ne part au serveur pendant cinq secondes, où « Annuler » est proposé ; quitter l'écran confirme la suppression. Toucher la photo ouvre le recadrage. Le parcours Playwright `avatar` couvre le menu, l'annulation (la photo n'entre pas en file de suppression) et la suppression confirmée ; le flux Maestro `account-avatar` passe par le « + », la galerie et l'annulation. Lecteurs d'écran et téléphones physiques restent à éprouver.
 
+## Bibliothèque rangée par familles colorées · 27 novembre 2026
+
+Dans la bibliothèque d'exercices, chaque famille ouvre sur un bandeau de sa couleur, avec son pictogramme et son nombre de fiches. Le bandeau reste en haut de la liste pendant le défilement, sur le web comme sur l'app native. Les vignettes prennent la teinte de leur famille ; le filtre d'une famille garde son bandeau. Les neuf teintes existent en thème clair et en thèmes sombre et Tartan ; un test vérifie le contraste de chaque texte sur son fond. Le parcours des listes vérifie la couleur, la position collante et l'accessibilité à 1280 px et sur téléphone. Le rendu natif reste à éprouver sur téléphone.
+
 ## Fils privés autour de la séance · 25 novembre 2026
 
 Le coach et l’athlète peuvent échanger plusieurs réponses écrites ou vocales autour d’un exercice ou du débrief final. Le serveur contrôle le groupe, l’attribution de la séance et la version de l’exercice. La transcription est déclenchée par l’auteur, sur accord explicite, puis consultable par le public du vocal. Une consigne synthétique de trois secondes envoyée au prestataire réel a restitué le placement, les huit foulées et les plots. La recette sur deux téléphones physiques reste ouverte.
