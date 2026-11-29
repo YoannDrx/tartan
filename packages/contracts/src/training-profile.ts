@@ -37,6 +37,22 @@ export const organizationUpdateInput = z.object({
 });
 export type OrganizationUpdateInput = z.input<typeof organizationUpdateInput>;
 
+// Supprimer son espace : le nom de l'espace, recopié, confirme le geste.
+export const spaceDeletionInput = z.object({ confirmName: z.string().trim().min(1).max(120) });
+export type SpaceDeletionInput = z.input<typeof spaceDeletionInput>;
+
+// Ce que la personne voit avant de confirmer.
+export const spaceDeletionPreview = z.object({
+  name: z.string(),
+  isDemo: z.boolean(),
+  athletes: z.number().int(),
+  coaches: z.number().int(),
+  sessions: z.number().int(),
+  // Un abonnement payé en cours, résilié avec l'espace. Le web seul le dit (aucune offre payante sur iOS et Android).
+  subscription: z.boolean(),
+});
+export type SpaceDeletionPreview = z.infer<typeof spaceDeletionPreview>;
+
 export const organizationResponse = z.object({
   id: z.string(),
   name: z.string(),

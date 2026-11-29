@@ -4,6 +4,7 @@ import { Redirect, useRouter } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 import { LinkRow } from "../../src/features/settings-rows";
+import { SpaceDeletion } from "../../src/features/space-deletion";
 import { TrainingProfileFields } from "../../src/features/training-profile-fields";
 import { api } from "../../src/lib/api";
 import { errorMessage } from "../../src/lib/errors";
@@ -101,6 +102,7 @@ export default function SpaceSettings() {
           <LinkRow label={m.strengthMapping.title} onPress={() => router.push("/strength-mappings")} />
         </ListSurface>
       ) : null}
+      {space?.role === "owner" && !space.isDemo && orgId ? <SpaceDeletion orgId={orgId} /> : null}
     </StackScreen>
   );
 }
