@@ -2,6 +2,10 @@
 
 Chaque agent ajoute une entrée en haut, à la fin de son travail. Cinq lignes suffisent. L'état d'avancement reste dans [ETAT.md](ETAT.md) : ici, seulement ce qu'un autre agent doit savoir pour reprendre.
 
+## Claude, bandeaux de famille de la bibliothèque · 27 novembre 2026
+
+Branche `feat/bibliotheque-sections`. Les jetons `family` et `familyDark` vivent dans `packages/design-tokens`, en miroir `--family-*` dans `globals.css` ; `activity` gagne `running_drill` et `warmup`, et `categoryColors` lit désormais la catégorie telle quelle. Sur le web, `family-band.tsx` regroupe les lignes affichées et pose le bandeau collant sous `--app-header-height` ; la `Sheet` passe en `overflow-clip` pour laisser coller le bandeau. Sur le natif, `TabScreen` accepte `stickyChildren`, compté après l'en-tête, la mise à jour et l'état de synchronisation : un enfant ajouté avant le contenu de l'écran doit mettre ce décalage à jour. Sous un bandeau, la famille n'est plus répétée sous le nom de la fiche, d'où les liens de `exercise-guides.spec.ts` cherchés dans la section.
+
 ## Claude, transitions sans saut · 27 novembre 2026
 
 Branche `feat/transitions`, lot 3, empilée sur `feat/entete-espaces`. La règle de #209 qui coupait toute View Transition depuis un onglet (`data-tab-page`) est retirée : `AppShell` enveloppe le contenu dans `RouteTransition`, et l'en-tête et la barre d'onglets dans `Stay`. Dans l'application, l'ancienne page s'efface en 80 ms puis la suivante monte de 6 px en 150 ms (`vt-rise`, globals.css), sans superposition des deux textes ; le site garde son fondu croisé. `e2e/view-transitions.spec.ts` exige de nouveau le fondu, le bandeau qui reste et l'onglet qui glisse. Natif : fondu de 150 ms entre onglets (coupé en mouvement réduit, `src/lib/reduced-motion.ts` partagé avec `guide-motion.tsx`), squelette de lignes à la place de « Chargement… » dans `LoadingState`. Pas encore de squelettes propres à chaque page web, ni de `react-native-reanimated` : non nécessaires pour ce lot.
