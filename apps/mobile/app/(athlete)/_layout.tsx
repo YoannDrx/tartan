@@ -5,7 +5,7 @@ import { useActiveSpace } from "../../src/lib/queries";
 import { useSession } from "../../src/lib/session-store";
 import { BarGlyph } from "../../src/ui/glyphs";
 import { Calendar, Dumbbell, Home, Megaphone, Pencil, TrendingUp } from "../../src/ui/icons";
-import { useTabBarOptions, useWorldScene } from "../../src/ui/tabs";
+import { tabListeners, useTabBarOptions, useWorldScene } from "../../src/ui/tabs";
 
 export default function AthleteLayout() {
   const status = useSession((s) => s.status);
@@ -21,7 +21,7 @@ export default function AthleteLayout() {
   const notebook = me.data?.spaces.find((s) => s.kind === "personal");
   const clubPlanner = !personal && Boolean(notebook ? notebook.aiPlannerEnabled : me.data?.notebook?.available);
   return (
-    <Tabs screenOptions={options}>
+    <Tabs screenOptions={options} screenListeners={tabListeners}>
       <Tabs.Screen
         name="today"
         options={{
