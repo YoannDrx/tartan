@@ -1,3 +1,4 @@
+import { m } from "@tartan/i18n";
 import { deleteAthleteAssignments } from "./session-audience.service";
 import { forbidden, invalid, notFound } from "@/lib/errors";
 import { prisma } from "@/lib/prisma";
@@ -106,7 +107,7 @@ export const removeAthlete = async (userId: string, organizationId: string, athl
 // Un athlète peut quitter un espace de lui-même.
 export const leaveOrganization = async (userId: string, organizationId: string) => {
   const access = await requireOrgMember(userId, organizationId);
-  if (access.role === "owner") throw invalid("Transfère ou supprime ton espace pour le quitter.");
+  if (access.role === "owner") throw invalid(m.spaceDeletion.ownerLeave);
   await prisma.$transaction(async (tx) => {
     if (access.athleteId) {
       await deleteAthleteAssignments(tx, [access.athleteId]);

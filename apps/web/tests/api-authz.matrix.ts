@@ -156,7 +156,13 @@ export const buildWorld = async (planner: PlannerMode) => {
   });
   const audio = new Uint8Array(await readFile(new URL("./fixtures/planner-audio/silence.m4a", import.meta.url)));
   const clip = await prisma.coachVoiceInstruction.create({
-    data: { organizationId: org, createdBy: owner, bytes: audio, mimeType: "audio/mp4", transcript: "Garde la même amplitude." },
+    data: {
+      organizationId: org,
+      createdBy: owner,
+      bytes: audio,
+      mimeType: "audio/mp4",
+      transcript: "Garde la même amplitude.",
+    },
     select: { id: true },
   });
   const voiceSession = await saveScheduledSession(owner, org, {
@@ -549,6 +555,14 @@ export const MATRICE: Row[] = [
     route: "PATCH /api/v1/orgs/[orgId]",
     ...proprietaireSeul,
     call: () => ({ body: { name: "Coaching Proprio", overdueReminders: true } }),
+  },
+  // Supprimer l'espace : le propriétaire seul. Ici le nom ne correspond pas : l'espace des personas reste en place.
+  { route: "GET /api/v1/orgs/[orgId]/deletion", ...proprietaireSeul },
+  {
+    route: "POST /api/v1/orgs/[orgId]/deletion",
+    ...proprietaireSeul,
+    proprietaire: 400,
+    call: () => ({ body: { confirmName: "Pas le nom de l'espace" } }),
   },
   { route: "GET /api/v1/orgs/[orgId]/billing", ...encadrants },
   {

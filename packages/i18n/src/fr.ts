@@ -1355,6 +1355,36 @@ export const fr = {
   personalSpace: {
     name: "Mon entraînement",
   },
+  // Supprimer un espace dont on est propriétaire, sans supprimer son compte (Réglages, Espace).
+  spaceDeletion: {
+    title: "Supprimer l’espace",
+    hint: "Ton compte reste : tu gardes tes autres espaces, et ta place dans le groupe d’un autre coach.",
+    open: "Supprimer cet espace…",
+    confirmTitle: (name: string) => `Supprimer « ${name} » ?`,
+    consequences: (athletes: number, sessions: number) =>
+      [
+        "Disparaissent avec lui, sans retour possible :",
+        [
+          sessions > 0 ? `${sessions} ${sessions > 1 ? "séances" : "séance"}` : null,
+          "les vidéos, les vocaux et la bibliothèque de l’espace.",
+        ]
+          .filter(Boolean)
+          .join(", "),
+        athletes > 0
+          ? `${athletes} ${athletes > 1 ? "athlètes perdent" : "athlète perd"} l’accès ; leurs comptes restent.`
+          : null,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    nameLabel: "Écris le nom de l’espace pour confirmer",
+    confirm: "Supprimer définitivement",
+    deleting: "Suppression…",
+    done: "Espace supprimé.",
+    nameMismatch: "Le nom ne correspond pas à celui de l’espace.",
+    otherCoaches: "Un autre coach travaille dans cet espace. Retire-le de l’équipe avant de supprimer l’espace.",
+    demo: "La démonstration se retire depuis son bandeau.",
+    ownerLeave: "Tu es propriétaire de cet espace : supprime-le depuis Réglages, Espace, pour le quitter.",
+  },
   help: {
     title: "Aide",
     description:

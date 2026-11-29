@@ -51,6 +51,8 @@ import {
   type ExerciseHistoryQuery,
   organizationResponse,
   type OrganizationUpdateInput,
+  spaceDeletionPreview,
+  type SpaceDeletionInput,
   type CreateOrganizationInput,
   type AcceptInvitationInput,
   type AnnotationInput,
@@ -420,6 +422,10 @@ export const createApiClient = (options: ApiClientOptions) => {
     organization: (orgId: string) => request("GET", `/orgs/${orgId}`, organizationResponse),
     updateOrganization: (orgId: string, body: OrganizationUpdateInput) =>
       request("PATCH", `/orgs/${orgId}`, organizationResponse, body),
+    // Le propriétaire supprime son espace ; son compte et ses autres espaces restent.
+    spaceDeletionPreview: (orgId: string) => request("GET", `/orgs/${orgId}/deletion`, spaceDeletionPreview),
+    deleteSpace: (orgId: string, body: SpaceDeletionInput) =>
+      request("POST", `/orgs/${orgId}/deletion`, okResponse, body),
     createOrganization: (body: CreateOrganizationInput) =>
       request("POST", "/orgs", z.object({ organizationId: z.string(), firstGroupId: z.string() }), body),
     // L'athlète autonome (lot AA3) : l'aiguillage lu sans session, son espace personnel, le partage de son historique.
