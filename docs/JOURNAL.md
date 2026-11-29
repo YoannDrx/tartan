@@ -2,6 +2,10 @@
 
 Chaque agent ajoute une entrée en haut, à la fin de son travail. Cinq lignes suffisent. L'état d'avancement reste dans [ETAT.md](ETAT.md) : ici, seulement ce qu'un autre agent doit savoir pour reprendre.
 
+## Claude, suppression d'un espace · 29 novembre 2026
+
+Branche `feat/supprimer-espace`, demande du fondateur : un coach entré ensuite dans le groupe d'un autre coach supprime l'espace qu'il avait créé et reste athlète chez l'autre. `src/server/space-deletion.service.ts` : `spaceDeletionPreview` et `deleteSpace`, réservés au propriétaire (`requireOrgMember`), le nom de l'espace recopié confirme. Refus si un autre coach ou adjoint actif y travaille (409), si un paiement est en vol, ou pour la démonstration. Verrou sur l'espace ; l'abonnement Stripe et le client passent par la file de suppression externe (raison `space_deleted`), vidéos et logo par les déclencheurs SQL ; le club d'accueil qui pointait l'espace est remis à zéro. Web : Action `deleteSpaceAction`, section « Supprimer l'espace » en bas de Réglages, Espace. API pour le natif : `GET` et `POST /api/v1/orgs/[orgId]/deletion` (un corps sur `DELETE` n'est pas lu par `zod-route`), lignes ajoutées à la matrice d'accès. Natif : `src/features/space-deletion.tsx` dans Réglages, Espace, sans mention de l'abonnement. Le message de départ du propriétaire renvoie à cette suppression.
+
 ## Claude, portrait et ses deux boutons · 27 novembre 2026
 
 Branche `feat/portrait-actions`. La suppression reste côté client pendant cinq secondes : l'aperçu montre les initiales, puis `setAvatarPresetAction({ preset: null })` (web) ou `updateProfile` (natif) part à l'échéance, au démontage, à `pagehide` ou au passage en arrière-plan. Aucun changement serveur ni migration : la photo n'est mise en file de suppression qu'à l'envoi. Les boutons sont placés à 45° sur le cercle (85,355 % du côté) ; en natif, la taille vient de `onLayout`, `ui/avatar.tsx` n'est pas modifié. La galerie native est passée dans la feuille du « + » (`avatar-choose`). Identifiants gardés : `avatar-library`, `avatar-camera`, `avatar-initials` (la poubelle) ; nouveaux : `avatar-add`, `avatar-undo`, `avatar-recrop`.

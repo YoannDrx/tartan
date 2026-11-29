@@ -10,14 +10,17 @@ import { LinkRow } from "@/features/settings/setting-rows";
 import { env } from "@/lib/env";
 import { listReports } from "@/server/comm.service";
 import { getOrganization } from "@/server/org.service";
+import { spaceDeletionPreview } from "@/server/space-deletion.service";
+import { SpaceDeletion } from "@/features/settings/espace/space-deletion";
 
 export const metadata: Metadata = { title: w.settings.rubrics.espace.title };
 
 export default async function EspacePage() {
   const { actor, organizationId, space } = await requireRubric("espace");
-  const [organization, reports] = await Promise.all([
+  const [organization, reports, deletion] = await Promise.all([
     getOrganization(actor.userId, organizationId),
     listReports(actor.userId, organizationId),
+    space.role === "owner" ? spaceDeletionPreview(actor.userId, organizationId) : null,
   ]);
   const t = w.settings.espace;
   return (
@@ -42,6 +45,12 @@ export default async function EspacePage() {
       <SheetSection id="signalements" title={m.settings.reports}>
         <ReportList reports={reports} />
       </SheetSection>
+      {/* En dernier, à part : le propriétaire supprime l'espace sans supprimer son compte. */}
+      {deletion && !deletion.isDemo ? (
+        <SheetSection id="suppression" title={m.spaceDeletion.title}>
+          <SpaceDeletion preview={deletion} />
+        </SheetSection>
+      ) : null}
     </Sheet>
   );
 }

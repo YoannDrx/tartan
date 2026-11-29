@@ -1,6 +1,6 @@
 "use server";
 
-import { organizationUpdateInput } from "@tartan/contracts";
+import { organizationUpdateInput, spaceDeletionInput } from "@tartan/contracts";
 
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
@@ -19,6 +19,7 @@ import { revokeIcalLink } from "@/server/ical.service";
 import { saveAvatar, setAvatarPreset, updateProfile } from "@/server/me.service";
 import { deleteGroup, saveGroup, saveOrganizationLogo, updateOrganization } from "@/server/org.service";
 import { leaveOrganization, removeAthlete, removeCoach, updateMember } from "@/server/members.service";
+import { deleteSpace } from "@/server/space-deletion.service";
 
 export const setEmailPreferenceAction = authAction
   .inputSchema(z.object({ kind: z.enum(EMAIL_KINDS), on: z.boolean() }))
@@ -118,6 +119,13 @@ export const removeAthleteAction = spaceAction
     await removeAthlete(ctx.userId, ctx.organizationId, parsedInput.id);
     revalidatePath("/athletes");
   });
+
+// Le propriétaire supprime l'espace ouvert ; son compte et ses autres espaces restent.
+export const deleteSpaceAction = spaceAction.inputSchema(spaceDeletionInput).action(async ({ parsedInput, ctx }) => {
+  await deleteSpace(ctx.userId, ctx.organizationId, parsedInput.confirmName);
+  (await cookies()).delete(SPACE_COOKIE);
+  revalidatePath("/", "layout");
+});
 
 export const leaveOrganizationAction = spaceAction.action(async ({ ctx }) => {
   await leaveOrganization(ctx.userId, ctx.organizationId);

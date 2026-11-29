@@ -102,6 +102,8 @@ export const settings = {
     logoAlt: (name: string) => `Logo de ${name}`,
     strength: "Références de force",
     strengthDetail: "Rattache les tests de force saisis sous un ancien nom à une fiche de la bibliothèque.",
+    // Dit seulement sur le web : aucune offre payante n'est mentionnée sur iOS et Android.
+    deletionSubscription: "L’abonnement de l’espace est résilié.",
   },
   groupes: {
     section: "Groupes et liens d'invitation",
