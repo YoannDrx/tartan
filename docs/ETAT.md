@@ -1,8 +1,12 @@
 # État du projet
 
-Mis à jour le 27 novembre 2026. Toute PR qui change un état met ce fichier à jour.
+Mis à jour le 30 novembre 2026. Toute PR qui change un état met ce fichier à jour.
 
 Ce fichier est une photographie. L'historique des lots vit dans Git (`git log -p docs/ETAT.md`) et les passations dans [JOURNAL.md](JOURNAL.md).
+
+## Binaires bêta et mise à jour à distance · 30 novembre 2026
+
+Les PR 210 à 217 sont en production au commit `ebb71500` : sons et haptique, en-tête et sélecteur d'espace, transitions, bibliothèque, portrait, planificateur de l'athlète invité, suppression d'espace. Aucune erreur d'exécution Vercel sur 24 h. Les binaires portent les modules natifs de ces lots ; ils sont construits sur ce Mac au commit `cd87d1c6`, le forfait EAS gratuit étant épuisé jusqu'au 1er décembre. Le build iOS 32 (1.1.0, profil `beta`) est sur App Store Connect ; l'ajout au groupe externe et la revue bêta d'Apple restent au fondateur. L'APK Android 26 porte le même certificat que l'APK 18 ; il est déposé dans le stockage privé des testeurs et attend sa publication dans Admin › Testeurs. Les numéros iOS 31 et Android 25 ont été consommés par des builds échoués. La mise à jour à distance du canal bêta, publiée le 30 novembre sur `ebb71500`, n'atteint pas ces binaires : `app.config.ts` importait `fr.ts`, si bien que tout texte modifié changeait l'empreinte native (`runtimeVersion`). La configuration ne lit plus que `packages/i18n/src/native-permissions.ts`, et `tests/native-fingerprint.test.ts` le garde. Le build iOS 32 et l'APK 26 ne sont donc pas à distribuer. Le 30 novembre, le build iOS 33 (empreinte `e51c1c24`) est envoyé à App Store Connect et l'APK 27 (empreinte `5c7b2f2b`, même certificat) est déposé dans le stockage privé des testeurs ; ces empreintes sont celles que calcule `eas update` sur ce correctif. Apple prévient (ITMS-90725) qu'à partir d'avril 2027 les envois devront être construits avec le SDK d'iOS 27 : passer à Xcode 27 avec la prochaine version d'Expo, avant cette date. Rien n'est encore installé sur un téléphone physique.
 
 ## Planificateur de l'athlète invité · 27 novembre 2026
 
@@ -208,8 +212,8 @@ Le pilote comporte douze illustrations détaillées et huit nouveaux gestes anim
 | GitHub | Dépôt public, `LICENSE` propriétaire. Analyse des secrets, protection à l'envoi et Dependabot actifs. `main` exige des branches à jour, plus `quality` et `mobile-gate`. `mobile-gate` attend Maestro iOS et Android quand change ce que l'app native embarque (`apps/mobile`, ses paquets, le fichier de verrouillage), soit environ une heure par mise à jour ; une PR purement web le saute, textes de `packages/i18n/src/web/` compris (un test vérifie que le filtre suit les dépendances du mobile). Branches fusionnées supprimées le 16 novembre, `preview` gardée |
 | Sauvegardes | Copie chiffrée chaque nuit vers un store Vercel Blob privé, relue par empreinte ; restauration locale chronométrée réussie les 13 et 14 novembre ([sauvegarde](exploitation/sauvegarde.md)) |
 | Stripe | Compte dédié Tartan, prix 19/190 € et 59/590 €, webhook de production sur 15 événements, portail configuré. Aucun vrai paiement |
-| iOS | Build 14 (1.1.0, profil `beta`) envoyé à App Store Connect le 15 novembre, pas encore installé sur un iPhone. Le partage de la carte de record (`expo-sharing`) et les icônes du nouveau logo exigent un nouveau binaire |
-| Android | AAB 1.1.0 (3) du 13 novembre ; build `preview` du 16 novembre pour Maestro ; aucun compte Play |
+| iOS | Build 33 (1.1.0, profil `beta`) envoyé à App Store Connect le 30 novembre, construit sur ce Mac ; ajout au groupe externe, revue bêta et installation sur un iPhone à faire. Le build 32 ne reçoit plus les mises à jour à distance : à ne pas distribuer |
+| Android | APK bêta 27 (1.1.0) déposé le 30 novembre dans le stockage privé des testeurs, à publier dans Admin › Testeurs ; l'APK 26 n'est pas à publier ; aucun compte Play |
 
 ## Niveau de preuve par fonction
 

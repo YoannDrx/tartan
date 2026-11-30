@@ -3,7 +3,7 @@
 import "tsx/cjs";
 import type { ConfigContext, ExpoConfig } from "expo/config";
 import { withAndroidManifest, withGradleProperties } from "expo/config-plugins";
-import { fr } from "../../packages/i18n/src/fr.ts";
+import { nativePermissions } from "../../packages/i18n/src/native-permissions.ts";
 import { type AppVariant, parseVariant, resolveApiUrl, universalHostsFor } from "./src/lib/app-variant.ts";
 
 // Lu par Node au moment de la configuration : pas de types Node dans cette app.
@@ -90,8 +90,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ...(appleSignIn ? { usesAppleSignIn: true } : {}),
       infoPlist: {
         ITSAppUsesNonExemptEncryption: false,
-        NSCameraUsageDescription: "Tartan utilise la caméra pour filmer les entraînements de tes athlètes et pour prendre ta photo de profil.",
-        NSMicrophoneUsageDescription: fr.aiPlanner.microphonePermission,
+        NSCameraUsageDescription: nativePermissions.camera,
+        NSMicrophoneUsageDescription: nativePermissions.microphone,
       },
     },
     android: {
@@ -134,7 +134,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       [
         "expo-audio",
         {
-          microphonePermission: fr.aiPlanner.microphonePermission,
+          microphonePermission: nativePermissions.microphone,
           recordAudioAndroid: true,
           enableBackgroundRecording: false,
           enableBackgroundPlayback: false,
@@ -165,9 +165,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       [
         "expo-image-picker",
         {
-          photosPermission: "Tartan ouvre ta pellicule pour importer une vidéo ou une photo de profil que tu choisis.",
-          cameraPermission: "Tartan utilise la caméra pour filmer les entraînements de tes athlètes et pour prendre ta photo de profil.",
-          microphonePermission: fr.aiPlanner.microphonePermission,
+          photosPermission: nativePermissions.photos,
+          cameraPermission: nativePermissions.camera,
+          microphonePermission: nativePermissions.microphone,
         },
       ],
       ["expo-video", { supportsBackgroundPlayback: false, supportsPictureInPicture: false }],

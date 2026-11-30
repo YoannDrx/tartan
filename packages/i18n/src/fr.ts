@@ -1,5 +1,6 @@
 // Textes français de Tartan. Côté athlète : tutoiement, phrases courtes.
 // Côté coach : sobre et précis, vocabulaire du métier (§ 4.5).
+import { nativePermissions } from "./native-permissions";
 import { sessionThread } from "./session-thread";
 
 export const fr = {
@@ -954,8 +955,7 @@ export const fr = {
     dictationPending: "La transcription est encore en cours. Tu peux vérifier son résultat sans renvoyer l’audio.",
     checkTranscription: "Vérifier la transcription",
     microphoneSettings: "Ouvrir les réglages du micro",
-    microphonePermission:
-      "Tartan utilise le micro pour les consignes et les débriefs vocaux, la dictée du planificateur et le son des vidéos.",
+    microphonePermission: nativePermissions.microphone,
     microphoneDenied:
       "Le micro n’est pas autorisé. Tu peux écrire ta consigne ou autoriser le micro dans les réglages du téléphone.",
     recordingFailed: "La dictée a été interrompue. Tu peux écrire ta consigne ou recommencer.",
