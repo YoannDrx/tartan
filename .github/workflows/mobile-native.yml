@@ -245,12 +245,21 @@ jobs:
             -H "Content-Type: application/json" -H "Origin: $api" \
             -d "{\"exerciseId\":\"$exercise\",\"exerciseKey\":\"exercise:$exercise\",\"value\":80,\"kind\":\"one_rm\",\"date\":\"2026-11-01\"}" > /dev/null
           rm -f "$sharer"
-      - name: Xcode 27
-        # Le SDK d'iOS 27 est exigé par Apple à partir d'avril 2027, et Expo 58 y adopte le cycle de vie par scènes :
-        # les parcours vérifient l'app telle que les binaires la construisent (image EAS macos-tahoe-26.6-xcode-27.2).
+      - name: Xcode
+        # Les binaires sont construits sur EAS avec Xcode 27 (image macos-tahoe-26.6-xcode-27.2), exigé par Apple à partir
+        # d'avril 2027. L'image macos-26 de GitHub s'arrêtait à Xcode 26.6 le 30 novembre 2026 : on prend Xcode 27 s'il
+        # est là, sinon le dernier Xcode 26, au moins 26.4 (minimum d'Expo 58). Expo 58 génère le cycle par scènes quel
+        # que soit le SDK : les parcours l'exercent dans les deux cas.
         run: |
           xcode=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | grep -iv beta | sort -V | tail -1)
-          if [ -z "$xcode" ]; then echo "Aucun Xcode 27 sur ce runner"; ls -d /Applications/Xcode*.app; exit 1; fi
+          if [ -z "$xcode" ]; then
+            xcode=$(ls -d /Applications/Xcode_26.*.app 2>/dev/null | grep -iv beta | sort -V | tail -1)
+            echo "::warning::Pas d'Xcode 27 sur ce runner, parcours sous $(basename "$xcode")"
+          fi
+          version=$(basename "$xcode" .app | sed 's/Xcode_//')
+          if [ -z "$xcode" ] || [ "$(printf '%s\n' 26.4 "$version" | sort -V | head -1)" != "26.4" ]; then
+            echo "Aucun Xcode 26.4 ou plus récent sur ce runner"; ls -d /Applications/Xcode*.app; exit 1
+          fi
           sudo xcode-select -s "$xcode/Contents/Developer"
           xcodebuild -version
       - name: App iOS pour le simulateur
