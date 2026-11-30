@@ -97,8 +97,9 @@ jobs:
     if: always() && github.event_name != 'schedule' && (needs.changes.result == 'skipped' || needs.changes.outputs.mobile == 'true')
     runs-on: macos-26
     # Compilation (environ 18 min), parcours (environ 55 min), rejeux et suppression de compte : 90 minutes ne
-    # suffisaient plus (PR 166, job annulé à 92 minutes, toutes étapes vertes).
-    timeout-minutes: 150
+    # suffisaient plus (PR 166, job annulé à 92 minutes, toutes étapes vertes). Sous Expo 58, la compilation prend
+    # environ 37 minutes et les parcours 80 à 100 minutes.
+    timeout-minutes: 180
     env:
       LANG: en_US.UTF-8
       LC_ALL: en_US.UTF-8
@@ -293,6 +294,8 @@ jobs:
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - name: Parcours natifs
         working-directory: apps/mobile
+        # Le job doit garder le temps de déposer les captures : sans elles, un échec ne se diagnostique pas (PR 219).
+        timeout-minutes: 120
         env:
           # Le pilote iOS de Maestro démarre parfois lentement sur les runners partagés.
           MAESTRO_DRIVER_STARTUP_TIMEOUT: "600000"
@@ -323,12 +326,18 @@ jobs:
             echo "::error::Maestro a échoué sans flux en échec dans le rapport"
             exit "$status"
           fi
+          # Chaque flux est rejoué, même après l'échec d'un rejeu : le job tombe à la fin, avec la liste complète.
+          still=""
           for flow in $failed; do
             test -f ".maestro/$flow.yml" || { echo "::error::Flux introuvable : $flow"; exit 1; }
             echo "::warning::Flux $flow en échec, rejoué une fois"
             maestro test ".maestro/$flow.yml" --format junit --output "$RUNNER_TEMP/maestro-retry-$flow.xml" \
-              --debug-output "$RUNNER_TEMP/maestro-retry-$flow" --flatten-debug-output "${vars[@]}"
+              --debug-output "$RUNNER_TEMP/maestro-retry-$flow" --flatten-debug-output "${vars[@]}" || still="$still $flow"
           done
+          if [ -n "$still" ]; then
+            echo "::error::Flux en échec deux fois :$still"
+            exit 1
+          fi
       - name: Accueil refermé sur le simulateur, gardé par le serveur (lot M1)
         # Le flux `athlete-welcome` accepte un accueil déjà vu pour se rejouer : la base prouve qu'il a été montré puis
         # refermé sur le téléphone.
