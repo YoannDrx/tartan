@@ -2,7 +2,7 @@ import { PASSWORD_MIN_LENGTH } from "@tartan/contracts";
 import { m } from "@tartan/i18n";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { useRef, useState } from "react";
-import { Image, KeyboardAvoidingView, Platform, ScrollView, TextInput, View } from "react-native";
+import { Image, KeyboardAvoidingView, Platform, ScrollView, TextInput, type TextInputInstance, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { InviteLinkSheet } from "../../src/features/invite-link-sheet";
@@ -42,7 +42,7 @@ export default function SignIn() {
   const refresh = useSession((s) => s.refresh);
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const passwordRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
   const pad = usePagePad();
   // Une invitation ouvre la création de compte : la personne invitée n'en a souvent pas encore.
   const params = useLocalSearchParams<{ intent?: string }>();

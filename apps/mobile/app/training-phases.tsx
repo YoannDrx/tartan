@@ -10,7 +10,7 @@ import {
 } from "@tartan/contracts";
 import { addDays } from "@tartan/domain";
 import { m } from "@tartan/i18n";
-import { usePreventRemove } from "@react-navigation/native";
+import { usePreventRemove } from "expo-router/react-navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
 import { useLocalSearchParams, useNavigation } from "expo-router";

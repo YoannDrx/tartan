@@ -95,11 +95,11 @@ const stretchCopy = async (uri: string): Promise<StretchOutcome> => {
       size: handle.size ?? file.size,
       read: async (offset, length) => {
         handle.offset = offset;
-        return handle.readBytes(length);
+        return handle.readBytesSync(length);
       },
       write: (offset, bytes) => {
         handle.offset = offset;
-        handle.writeBytes(bytes);
+        handle.writeBytesSync(bytes);
       },
     });
   } finally {
@@ -214,7 +214,7 @@ const readChunk = (uri: string, start: number, length: number): Uint8Array<Array
   const handle = new File(uri).open();
   try {
     handle.offset = start;
-    return handle.readBytes(length);
+    return handle.readBytesSync(length);
   } finally {
     handle.close();
   }

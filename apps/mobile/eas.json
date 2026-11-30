@@ -11,10 +11,10 @@
         "SENTRY_DISABLE_AUTO_UPLOAD": "true"
       },
       "ios": {
-        "image": "sdk-55"
+        "image": "macos-tahoe-26.6-xcode-27.2"
       },
       "android": {
-        "image": "sdk-55"
+        "image": "sdk-58"
       }
     },
     "development": {

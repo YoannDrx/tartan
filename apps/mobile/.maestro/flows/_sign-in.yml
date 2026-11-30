@@ -42,7 +42,18 @@ appId: ${APP_ID}
 - tapOn:
     id: sign-in-submit
 
-# iOS can cover the destination with its password-save prompt after successful sign-in.
+# iOS peut couvrir l'écran d'arrivée de sa proposition d'enregistrer le mot de passe. Depuis le simulateur iOS 26.6
+# (Expo 58), elle arrive quelques secondes après l'écran de connexion : on attend qu'il parte, puis on lui laisse le
+# temps de paraître. Tout reste facultatif : un parcours qui reste sur la connexion juge lui-même l'écran.
+- extendedWaitUntil:
+    notVisible:
+      id: sign-in-submit
+    timeout: 30000
+    optional: true
+- extendedWaitUntil:
+    visible: "Plus tard|Not Now"
+    timeout: 6000
+    optional: true
 - tapOn:
     text: "Plus tard|Not Now"
     optional: true

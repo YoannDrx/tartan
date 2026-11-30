@@ -119,7 +119,7 @@ const guard =
   };
 
 const YouTubeLoop = ({ media, rate }: { media: Extract<ExerciseMedia, { kind: "youtube" }>; rate: number }) => {
-  const ref = useRef<WebView>(null);
+  const ref = useRef<WebView<object>>(null);
   const [failed, setFailed] = useState(false);
   const initialRate = useRef(rate);
   const html = useMemo(() => youtubeHtml(media, initialRate.current), [media]);

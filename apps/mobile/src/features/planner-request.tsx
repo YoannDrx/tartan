@@ -2,7 +2,7 @@ import { clockTime, plannerEquipment } from "@tartan/contracts";
 import { plannerWeekDays, type PhasePlanningReadiness } from "@tartan/domain";
 import { historyDate, m } from "@tartan/i18n";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Pressable, type TextInput, View } from "react-native";
+import { Pressable, type TextInputInstance, View } from "react-native";
 import type { api } from "../lib/api";
 import { isPersonalSpace } from "../lib/personal-space";
 import { useActiveSpace } from "../lib/queries";
@@ -56,7 +56,7 @@ export function NativePlannerRequest({
   onDictationBusy: (busy: boolean) => void;
 }) {
   const p = usePalette();
-  const field = useRef<TextInput>(null);
+  const field = useRef<TextInputInstance>(null);
   const [athleteSearch, setAthleteSearch] = useState("");
   const [athletesOpen, setAthletesOpen] = useState(false);
   const set = (patch: Partial<PlannerRequestValue>) => onChange((old) => ({ ...old, ...patch }));

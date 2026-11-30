@@ -95,10 +95,11 @@ jobs:
   maestro:
     needs: changes
     if: always() && github.event_name != 'schedule' && (needs.changes.result == 'skipped' || needs.changes.outputs.mobile == 'true')
-    runs-on: macos-15
+    runs-on: macos-26
     # Compilation (environ 18 min), parcours (environ 55 min), rejeux et suppression de compte : 90 minutes ne
-    # suffisaient plus (PR 166, job annulé à 92 minutes, toutes étapes vertes).
-    timeout-minutes: 150
+    # suffisaient plus (PR 166, job annulé à 92 minutes, toutes étapes vertes). Sous Expo 58, la compilation prend
+    # environ 37 minutes et les parcours 80 à 100 minutes.
+    timeout-minutes: 180
     env:
       LANG: en_US.UTF-8
       LC_ALL: en_US.UTF-8
@@ -245,11 +246,21 @@ jobs:
             -H "Content-Type: application/json" -H "Origin: $api" \
             -d "{\"exerciseId\":\"$exercise\",\"exerciseKey\":\"exercise:$exercise\",\"value\":80,\"kind\":\"one_rm\",\"date\":\"2026-11-01\"}" > /dev/null
           rm -f "$sharer"
-      - name: Xcode 26
-        # Expo SDK 55 exige le Swift de Xcode 26 ; l'image du runner garde Xcode 16 par défaut.
+      - name: Xcode
+        # Les binaires sont construits sur EAS avec Xcode 27 (image macos-tahoe-26.6-xcode-27.2), exigé par Apple à partir
+        # d'avril 2027. L'image macos-26 de GitHub s'arrêtait à Xcode 26.6 le 30 novembre 2026 : on prend Xcode 27 s'il
+        # est là, sinon le dernier Xcode 26, au moins 26.4 (minimum d'Expo 58). Expo 58 génère le cycle par scènes quel
+        # que soit le SDK : les parcours l'exercent dans les deux cas.
         run: |
-          xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
-          if [ -z "$xcode" ]; then echo "Aucun Xcode 26 sur ce runner"; ls -d /Applications/Xcode*.app; exit 1; fi
+          xcode=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | grep -iv beta | sort -V | tail -1)
+          if [ -z "$xcode" ]; then
+            xcode=$(ls -d /Applications/Xcode_26.*.app 2>/dev/null | grep -iv beta | sort -V | tail -1)
+            echo "::warning::Pas d'Xcode 27 sur ce runner, parcours sous $(basename "$xcode")"
+          fi
+          version=$(basename "$xcode" .app | sed 's/Xcode_//')
+          if [ -z "$xcode" ] || [ "$(printf '%s\n' 26.4 "$version" | sort -V | head -1)" != "26.4" ]; then
+            echo "Aucun Xcode 26.4 ou plus récent sur ce runner"; ls -d /Applications/Xcode*.app; exit 1
+          fi
           sudo xcode-select -s "$xcode/Contents/Developer"
           xcodebuild -version
       - name: App iOS pour le simulateur
@@ -283,6 +294,8 @@ jobs:
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - name: Parcours natifs
         working-directory: apps/mobile
+        # Le job doit garder le temps de déposer les captures : sans elles, un échec ne se diagnostique pas (PR 219).
+        timeout-minutes: 120
         env:
           # Le pilote iOS de Maestro démarre parfois lentement sur les runners partagés.
           MAESTRO_DRIVER_STARTUP_TIMEOUT: "600000"
@@ -313,12 +326,18 @@ jobs:
             echo "::error::Maestro a échoué sans flux en échec dans le rapport"
             exit "$status"
           fi
+          # Chaque flux est rejoué, même après l'échec d'un rejeu : le job tombe à la fin, avec la liste complète.
+          still=""
           for flow in $failed; do
             test -f ".maestro/$flow.yml" || { echo "::error::Flux introuvable : $flow"; exit 1; }
             echo "::warning::Flux $flow en échec, rejoué une fois"
             maestro test ".maestro/$flow.yml" --format junit --output "$RUNNER_TEMP/maestro-retry-$flow.xml" \
-              --debug-output "$RUNNER_TEMP/maestro-retry-$flow" --flatten-debug-output "${vars[@]}"
+              --debug-output "$RUNNER_TEMP/maestro-retry-$flow" --flatten-debug-output "${vars[@]}" || still="$still $flow"
           done
+          if [ -n "$still" ]; then
+            echo "::error::Flux en échec deux fois :$still"
+            exit 1
+          fi
       - name: Accueil refermé sur le simulateur, gardé par le serveur (lot M1)
         # Le flux `athlete-welcome` accepte un accueil déjà vu pour se rejouer : la base prouve qu'il a été montré puis
         # refermé sur le téléphone.

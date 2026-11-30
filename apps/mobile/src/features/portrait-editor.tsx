@@ -21,7 +21,7 @@ export function PortraitEditor({
   onClose: () => void;
   onSaved: (me: MeResponse) => void;
 }) {
-  const view = useRef<WebView>(null);
+  const view = useRef<WebView<object>>(null);
   const saving = useRef(false);
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);

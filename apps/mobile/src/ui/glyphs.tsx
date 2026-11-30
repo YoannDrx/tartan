@@ -1,9 +1,10 @@
 import type { ExerciseCategory, ExerciseFamily } from "@tartan/contracts";
 import type { ComponentType } from "react";
+import type { ColorValue } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import { Dumbbell, Flame, Footprints, Stretch } from "./icons";
 
-type GlyphProps = { size?: number; color: string };
+type GlyphProps = { size?: number; color: ColorValue };
 
 const stroke = { fill: "none", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
