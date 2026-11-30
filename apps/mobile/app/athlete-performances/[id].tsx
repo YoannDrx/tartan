@@ -4,7 +4,7 @@ import { m } from "@tartan/i18n";
 import { useQueryClient } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
 import { useLocalSearchParams, useNavigation } from "expo-router";
-import { usePreventRemove } from "@react-navigation/native";
+import { usePreventRemove } from "expo-router/react-navigation";
 import { useRef, useState } from "react";
 import { Alert, View } from "react-native";
 import { api } from "../../src/lib/api";

@@ -1,6 +1,6 @@
 import { m } from "@tartan/i18n";
 import { forwardRef, useState, type ComponentProps } from "react";
-import type { TextInput } from "react-native";
+import type { TextInputInstance } from "react-native";
 import { Eye, EyeOff } from "./icons";
 import { Field, IconButton } from "./primitives";
 
@@ -10,7 +10,7 @@ type PasswordFieldProps = Omit<ComponentProps<typeof Field>, "secureTextEntry" |
 };
 
 // Un champ de mot de passe qui se relit d'un bouton avant l'envoi (DESIGN.md, entrée).
-export const PasswordField = forwardRef<TextInput, PasswordFieldProps>(({ purpose, testID, ...rest }, ref) => {
+export const PasswordField = forwardRef<TextInputInstance, PasswordFieldProps>(({ purpose, testID, ...rest }, ref) => {
   const [visible, setVisible] = useState(false);
   return (
     <Field

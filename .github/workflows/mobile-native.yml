@@ -95,7 +95,7 @@ jobs:
   maestro:
     needs: changes
     if: always() && github.event_name != 'schedule' && (needs.changes.result == 'skipped' || needs.changes.outputs.mobile == 'true')
-    runs-on: macos-15
+    runs-on: macos-26
     # Compilation (environ 18 min), parcours (environ 55 min), rejeux et suppression de compte : 90 minutes ne
     # suffisaient plus (PR 166, job annulé à 92 minutes, toutes étapes vertes).
     timeout-minutes: 150
@@ -245,11 +245,12 @@ jobs:
             -H "Content-Type: application/json" -H "Origin: $api" \
             -d "{\"exerciseId\":\"$exercise\",\"exerciseKey\":\"exercise:$exercise\",\"value\":80,\"kind\":\"one_rm\",\"date\":\"2026-11-01\"}" > /dev/null
           rm -f "$sharer"
-      - name: Xcode 26
-        # Expo SDK 55 exige le Swift de Xcode 26 ; l'image du runner garde Xcode 16 par défaut.
+      - name: Xcode 27
+        # Le SDK d'iOS 27 est exigé par Apple à partir d'avril 2027, et Expo 58 y adopte le cycle de vie par scènes :
+        # les parcours vérifient l'app telle que les binaires la construisent (image EAS macos-tahoe-26.6-xcode-27.2).
         run: |
-          xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
-          if [ -z "$xcode" ]; then echo "Aucun Xcode 26 sur ce runner"; ls -d /Applications/Xcode*.app; exit 1; fi
+          xcode=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | grep -iv beta | sort -V | tail -1)
+          if [ -z "$xcode" ]; then echo "Aucun Xcode 27 sur ce runner"; ls -d /Applications/Xcode*.app; exit 1; fi
           sudo xcode-select -s "$xcode/Contents/Developer"
           xcodebuild -version
       - name: App iOS pour le simulateur

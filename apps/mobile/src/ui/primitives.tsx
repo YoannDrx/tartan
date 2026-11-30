@@ -16,6 +16,7 @@ import {
   type TextProps,
   type TextStyle,
   type ViewStyle,
+  type TextInputInstance,
 } from "react-native";
 import { splitTitle } from "./title-mark";
 import {
@@ -323,7 +324,7 @@ type FieldProps = TextInputProps & {
   containerStyle?: StyleProp<ViewStyle>;
 };
 
-export const Field = forwardRef<TextInput, FieldProps>(
+export const Field = forwardRef<TextInputInstance, FieldProps>(
   ({ label, error, hint, hideLabel, containerStyle, style, onFocus, onBlur, accessory, ...rest }, ref) => {
     const p = usePalette();
     const field = p.world ? palettes[p.cardScene] : p;

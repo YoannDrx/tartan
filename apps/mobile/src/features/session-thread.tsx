@@ -1,4 +1,4 @@
-import { useIsFocused } from "@react-navigation/native";
+import { useIsFocused } from "expo-router/react-navigation";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, sessionThreadPath, type SessionThreadTarget } from "@tartan/api-client";
 import type { SessionThreadMessage, SessionThreadVoice } from "@tartan/contracts";

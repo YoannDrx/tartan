@@ -6,7 +6,7 @@ import type {
 } from "@tartan/contracts";
 import { phasePlanningKey, plannerProposalsExhausted, type PhasePlanningReadiness } from "@tartan/domain";
 import { m } from "@tartan/i18n";
-import { usePreventRemove } from "@react-navigation/native";
+import { usePreventRemove } from "expo-router/react-navigation";
 import { randomUUID } from "expo-crypto";
 import { useNavigation, useRouter } from "expo-router";
 import { useCallback, useState } from "react";

@@ -171,6 +171,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         },
       ],
       ["expo-video", { supportsBackgroundPlayback: false, supportsPictureInPicture: false }],
+      // Expo 58 active R8 en version de production. Sentry, la caméra et la connexion Google chargent des classes par
+      // réflexion : on garde le comportement d'Expo 55 tant que R8 n'est pas éprouvé sur un téléphone.
+      ["expo-build-properties", { android: { enableMinifyInReleaseBuilds: false } }],
     ],
     extra: {
       appVariant: variant,

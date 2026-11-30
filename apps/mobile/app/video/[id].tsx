@@ -27,7 +27,7 @@ import {
   Pressable,
   ScrollView,
   View,
-  type TextInput,
+  type TextInputInstance,
 } from "react-native";
 import { CommentsSection } from "../../src/features/comments";
 import { BarSheetRow, resultLabel } from "../../src/features/video-bits";
@@ -249,7 +249,7 @@ const Player = ({
   const [loop, setLoop] = useState<PhaseSegment | null>(null);
   const [text, setText] = useState("");
   const [replyTo, setReplyTo] = useState<{ id: string; tMs: number } | null>(null);
-  const annotationField = useRef<TextInput>(null);
+  const annotationField = useRef<TextInputInstance>(null);
   const [showJumpTools, setShowJumpTools] = useState(highJump);
   const [phase, setPhase] = useState<JumpPhase | null>(null);
   const [formError, setFormError] = useState<string | null>(null);

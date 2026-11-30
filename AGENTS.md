@@ -20,7 +20,7 @@ Monorepo pnpm 10, Node 22, via corepack (`corepack pnpm …`).
 | Dossier | Rôle |
 | --- | --- |
 | `apps/web` | Next.js 16 : site, application, API, cron. Prisma 7, Postgres (Neon), Better Auth |
-| `apps/mobile` | Expo 55 : iOS et Android |
+| `apps/mobile` | Expo 58 (React Native 0.88, iOS 16.4 minimum, SDK d’iOS 27) : iOS et Android |
 | `packages/domain` | Règles métier pures, avec tests |
 | `packages/contracts` | Contrats Zod partagés |
 | `packages/api-client` | Client HTTP du mobile |
