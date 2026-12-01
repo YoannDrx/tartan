@@ -291,9 +291,35 @@ export type Played = { pseudo: string; name: string; duration: number };
 type Recorded = { animations?: Played[]; finished?: boolean };
 type Probed = Window & { __transitions: Recorded[] };
 
-// Note chaque transition de vue que la page démarre, et ce que le navigateur anime une fois qu'elle est prête.
-export const recordTransitions = (page: Page) =>
-  page.evaluate(() => {
+// Une page chargée n'est pas toujours posée : React révèle le contenu diffusé jusqu'à 2,3 s après la navigation,
+// dans une transition de vue à lui, que « networkidle » n'attend pas. Pendant qu'elle joue, l'écran est figé et
+// un clic est refusé : Playwright fait défiler la page pour réessayer, et React n'anime pas ce qui est sorti de
+// l'écran (le bandeau piste). On attend donc qu'aucun contenu ne reste en attente et qu'aucune transition ne joue.
+const settledForTransitions = (page: Page) =>
+  expect
+    .poll(() =>
+      page.evaluate(() => {
+        const comments = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT);
+        // `$?` : contenu pas encore arrivé ; `$~` : arrivé, en attente de sa révélation.
+        for (let node = comments.nextNode(); node; node = comments.nextNode()) {
+          if (["$?", "$~"].includes((node as Comment).data)) return false;
+        }
+        const current = document as Document & { activeViewTransition?: unknown; __reactViewTransition?: unknown };
+        if (current.activeViewTransition || current.__reactViewTransition) return false;
+        return !document
+          .getAnimations()
+          .some((animation) =>
+            ((animation.effect as KeyframeEffect | null)?.pseudoElement ?? "").startsWith("::view-transition"),
+          );
+      }),
+    )
+    .toBe(true);
+
+// Note chaque transition de vue que la page démarre, et ce que le navigateur anime une fois qu'elle est prête,
+// à partir d'une page posée : la première notée est celle que le test provoque.
+export const recordTransitions = async (page: Page) => {
+  await settledForTransitions(page);
+  await page.evaluate(() => {
     const log: Recorded[] = [];
     (window as unknown as Probed).__transitions = log;
     const start = document.startViewTransition.bind(document);
@@ -318,6 +344,7 @@ export const recordTransitions = (page: Page) =>
       return transition;
     }) as typeof document.startViewTransition;
   });
+};
 export const recordedTransitions = (page: Page) => page.evaluate(() => (window as unknown as Probed).__transitions);
 // La première transition, une fois terminée : celle du changement de page.
 export const firstTransition = async (page: Page) => {

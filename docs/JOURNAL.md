@@ -2,6 +2,10 @@
 
 Chaque agent ajoute une entrée en haut, à la fin de son travail. Cinq lignes suffisent. L'état d'avancement reste dans [ETAT.md](ETAT.md) : ici, seulement ce qu'un autre agent doit savoir pour reprendre.
 
+## Claude, parcours de la séance ouverte · 1er décembre 2026
+
+Branche `test/transition-page-posee`. Un parcours qui mesure une transition de vue doit partir d'une page posée : React révèle le contenu diffusé par une transition à lui (`$RV` du rendu serveur, jusqu'à 2,3 s après la navigation, plus 500 ms d'attente des polices et images), et `networkidle` ne l'attend pas. `recordTransitions` attend qu'il ne reste ni commentaire `$?` ou `$~`, ni `document.__reactViewTransition`, ni animation `::view-transition`. Pour lire une trace en échec : `<html> intercepts pointer events` dans le journal du clic signale une transition en cours. Pour reproduire, ralentir la page par CDP (`Emulation.setCPUThrottlingRate`, 6). Constat non corrigé : malgré `pointer-events: none` sur `::view-transition`, le clic de Playwright est refusé pendant une transition ; l'effet sur un vrai doigt n'est pas vérifié.
+
 ## Claude, binaires Expo 58 · 1er décembre 2026
 
 Builds EAS au commit `802f3528` dès la remise à zéro du forfait gratuit, qui suit l'heure UTC (1 h à Paris) : `eas build --profile beta --platform ios --auto-submit` (build 35, envoi à App Store Connect réussi) et `--profile beta-apk --platform android` (APK 28), après `eval "$(node scripts/profile-env.mjs beta)"`. Le journal Xcode d'EAS est compressé : le décompresser avant d'y chercher `iPhoneOS27.2.sdk`. L'APK passe par `stage-beta-apk.mjs` avec l'empreinte de certificat déjà connue (signature inchangée) : « APK vérifié et préparé 1.1.0 28 ». Non éprouvé : installation sur un iPhone sous iOS 27, disparition de l'avertissement ITMS-90725, APK sur un téléphone.

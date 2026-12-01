@@ -1,8 +1,12 @@
 # État du projet
 
-Mis à jour le 30 novembre 2026. Toute PR qui change un état met ce fichier à jour.
+Mis à jour le 1er décembre 2026. Toute PR qui change un état met ce fichier à jour.
 
 Ce fichier est une photographie. L'historique des lots vit dans Git (`git log -p docs/ETAT.md`) et les passations dans [JOURNAL.md](JOURNAL.md).
+
+## Parcours de la séance ouverte, stabilisé · 1er décembre 2026
+
+`e2e/session-open.spec.ts` échouait par intermittence en CI, retry compris (main fin novembre, PR 220) : `page-band` manquait dans la première transition enregistrée. Cause : après `goto(…, { waitUntil: "networkidle" })`, React n'a pas toujours révélé le contenu diffusé de `/aujourdhui`. Il le révèle jusqu'à 2,3 s après la navigation, dans une transition de vue à lui. Pendant qu'elle joue, Playwright voit le clic intercepté par `<html>` et fait défiler la page pour réessayer ; le bandeau sort de l'écran et React ne l'anime plus. `recordTransitions` (`e2e/helpers.ts`) attend désormais une page posée : aucun contenu en attente, aucune transition en cours. Les assertions sont inchangées. Testé automatiquement : sous un processeur ralenti 6 fois, l'ancienne aide échoue 4 fois sur 4 et la nouvelle passe 14 fois sur 14 ; en local (`E2E_PROD=1`, `--repeat-each 5`, bureau et mobile), la séance ouverte passe 10 fois sur 10 et les transitions de page 30 fois sur 30.
 
 ## Expo 58 et SDK d'iOS 27 · 30 novembre 2026
 
