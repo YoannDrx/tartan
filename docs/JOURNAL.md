@@ -2,6 +2,10 @@
 
 Chaque agent ajoute une entrée en haut, à la fin de son travail. Cinq lignes suffisent. L'état d'avancement reste dans [ETAT.md](ETAT.md) : ici, seulement ce qu'un autre agent doit savoir pour reprendre.
 
+## Claude, binaires Expo 58 · 1er décembre 2026
+
+Builds EAS au commit `802f3528` dès la remise à zéro du forfait gratuit, qui suit l'heure UTC (1 h à Paris) : `eas build --profile beta --platform ios --auto-submit` (build 35, envoi à App Store Connect réussi) et `--profile beta-apk --platform android` (APK 28), après `eval "$(node scripts/profile-env.mjs beta)"`. Le journal Xcode d'EAS est compressé : le décompresser avant d'y chercher `iPhoneOS27.2.sdk`. L'APK passe par `stage-beta-apk.mjs` avec l'empreinte de certificat déjà connue (signature inchangée) : « APK vérifié et préparé 1.1.0 28 ». Non éprouvé : installation sur un iPhone sous iOS 27, disparition de l'avertissement ITMS-90725, APK sur un téléphone.
+
 ## Claude, Expo 58 et SDK d'iOS 27 · 30 novembre 2026
 
 Branche `feat/expo-58`, demande du fondateur après l'avertissement ITMS-90725 du build 33. Montée par `pnpm expo install expo@^58.0.0 --fix`, après retrait des deux correctifs pnpm devenus sans objet (expo-video 58 contient `getAllocator(PlayerId)`, `decode-uri-component` est en 1.0.1). `@expo/dom-webview` et `@expo/metro-runtime` sont déclarés dans l'app : sans cela, pnpm satisfait les dépendances pair « * » d'Expo avec les versions 55 restées dans le verrou. TypeScript (5.9.3) et `@types/react` (19.2) sont exclus de la vérification d'Expo : passer `@types/react` en 19.3 pour le mobile cassait les types du site, encore en React 19.2 ; TypeScript 6 sera un lot du dépôt entier. React Native 0.88 ferme les types internes : les références de champ prennent `TextInputInstance`, et `react-native-webview` 14 déclare `WebView<P = undefined>`, d'où `useRef<WebView<object>>`. Expo 58 exige Xcode 26.4 : ce Mac (26.2) ne construit plus l'app, les builds passent par EAS. Les avertissements « Unused eslint-disable directive » du mobile ne font pas échouer le lint.
