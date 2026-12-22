@@ -50,7 +50,7 @@
     "@tartan/mascot": "workspace:*",
     "@vercel/analytics": "2.0.1",
     "@vercel/blob": "2.8.2",
-    "better-auth": "1.7.15",
+    "better-auth": "1.7.16",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "hls.js": "1.7.4",
