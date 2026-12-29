@@ -242,6 +242,8 @@ it("duplique les retouches privées une seule fois, sans appel IA ni brouillon",
     duplicatePlannerProposal(...args, input, now),
   ]);
   expect(copy).toEqual(replay);
+  expect((await getPlannerProposal(...args, now)).adjustmentAvailable).toBe(true);
+  expect((await getPlannerProposal(a.owner.userId, a.organizationId, copy.id, now)).adjustmentAvailable).toBe(false);
   const detached = await preparePlannerDrafts(a.owner.userId, a.organizationId, copy.id, 1, now);
   expect(detached.sessions[0]!.draft.title).toBe("Séance à reprendre");
   expect(detached.sessions[0]!.draft.blocks[0]!.items[0]?.ref).toContain(copy.id);

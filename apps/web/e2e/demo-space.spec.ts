@@ -47,6 +47,7 @@ test("un coach neuf ouvre la démonstration, la parcourt, revient à son espace 
   await createCoachSpace(page, "Demo", email);
 
   // Depuis la carte « Pour démarrer », jusqu'à la page des premiers pas.
+  await page.getByRole("button", { name: m.account.firstSteps.expand }).click();
   await page.getByRole("link", { name: d.intro.cardLink }).click();
   await expect(page.getByRole("heading", { name: d.intro.title })).toBeVisible();
   await atWidths(page, info, "premiers-pas");

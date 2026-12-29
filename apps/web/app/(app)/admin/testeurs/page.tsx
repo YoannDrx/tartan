@@ -68,11 +68,18 @@ export default async function TestersPage() {
             {t.candidate} · {candidate.version} ({candidate.build})
           </p>
           <input type="hidden" name="digest" value={candidate.digest} />
-          <Button type="submit">{t.publish}</Button>
+          <Button className="whitespace-normal py-2" type="submit">
+            {t.publish}
+          </Button>
         </form>
       )}
-      <form action={invite} className="flex flex-wrap items-end gap-3">
-        <label className="flex flex-col gap-1">
+      <section className="on-card flex flex-col items-start gap-3 rounded-card bg-card p-4">
+        <h2 className="t-h2">{t.groupTitle}</h2>
+        <p className="max-w-prose">{t.groupHint}</p>
+        <BetaLink label={t.groupCopy} url={new URL("/installation", env().NEXT_PUBLIC_APP_URL).href} />
+      </section>
+      <form action={invite} className="on-card flex flex-wrap items-end gap-3 rounded-card bg-card p-4">
+        <label className="flex min-w-0 flex-auto flex-col gap-1">
           {t.email}
           <input
             type="email"
@@ -96,9 +103,9 @@ export default async function TestersPage() {
       {rows.length === 0 ? (
         <p>{t.empty}</p>
       ) : (
-        <ul className="divide-y divide-card-line">
+        <ul className="on-card divide-y divide-card-line rounded-card bg-card px-4">
           {rows.map((r) => (
-            <li key={r.id} className="flex flex-col gap-2 py-4">
+            <li key={r.id} className="flex flex-col gap-2 py-4 wrap-anywhere">
               <h2 className="break-all font-semibold">{r.email}</h2>
               {r.ios && (
                 <p>
@@ -148,7 +155,7 @@ export default async function TestersPage() {
                       </Button>
                     )}
                     <details>
-                      <summary className="cursor-pointer p-2">{t.revoke}</summary>
+                      <summary className="min-h-11 cursor-pointer p-2">{t.revoke}</summary>
                       <p>{t.removeConfirm}</p>
                       <Button type="submit" variant="secondary" name="action" value="revoke">
                         {t.revoke}

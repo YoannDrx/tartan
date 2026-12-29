@@ -13,6 +13,8 @@ export const auth = {
     forgot: "Mot de passe oublié ?",
   },
   create: {
+    leadBoth:
+      "Après confirmation de ton adresse, tu pourras entraîner un groupe, t’entraîner seul ou rejoindre ton coach.",
     lead: (athletes: number) =>
       `Gratuit jusqu'à ${athletes} athlètes, sans carte bancaire. Choisis un mot de passe, ou reçois un lien dans ta boîte mail.`,
     // Inscriptions des coachs fermées, athlètes autonomes ouvertes : le compte se crée, l'aiguillage suit.

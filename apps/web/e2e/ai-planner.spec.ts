@@ -754,3 +754,26 @@ test("une proposition retouchée se reprend dans un autre onglet et peut quitter
     await a.sql.end();
   }
 });
+
+test("une copie reste modifiable à la main sans proposer un ajustement IA impossible", async ({ page }) => {
+  const a = await setup(page);
+  try {
+    await request(page, SQUAT);
+    await prepare(page);
+    const original = await proposalOf(a, page);
+    expect(original.adjustmentAvailable).toBe(true);
+    await page.goto("/planificateur/propositions?filtre=pending");
+    await page.getByText(m.aiPlanner.moreProposalActions, { exact: true }).first().click();
+    await page.getByRole("button", { name: m.aiPlanner.duplicateProposal }).click();
+    await expect(page.getByText(m.aiPlanner.screen.manualAdjustment)).toBeVisible();
+    await expect(page.getByText(t.adjust, { exact: true })).toHaveCount(0);
+    await everyWidth(page);
+    await page.getByText(t.editSchedule, { exact: true }).first().click();
+    await page.getByLabel(m.builder.title, { exact: true }).fill("Séance copiée");
+    await expect(page.getByText(m.aiPlanner.savedReview, { exact: true })).toBeVisible();
+    await createDraft(page);
+    expect(await sessionsOf(a)).toHaveLength(1);
+  } finally {
+    await a.sql.end();
+  }
+});

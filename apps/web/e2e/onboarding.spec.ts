@@ -139,6 +139,18 @@ test("un coach neuf crée son espace, invite, fait le tour et suit ses premiers 
   await expect(card).toBeVisible();
   await expect(lap(page)).toHaveAccessibleName(o.guide.lap(1, 5));
   await expect(card.getByText(o.guide.lap(1, 5))).toBeVisible();
+  const toggle = card.getByRole("button", { name: m.account.firstSteps.expand });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByText(o.emptyGroup)).toBeInViewport();
+  const desktop = page.viewportSize();
+  await atWidths(page, info, "coach-suivi");
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const name of [m.coach.newSession, m.analysis.title, m.coach.exportCsv]) {
+    await expect(page.getByRole("link", { name, exact: true }).first()).toBeInViewport({ ratio: 1 });
+  }
+  if (desktop) await page.setViewportSize(desktop);
+  await toggle.click();
+  await expect(card.getByRole("button", { name: m.account.firstSteps.fold })).toHaveAttribute("aria-expanded", "true");
   await expect(card.locator("[aria-current=step]")).toContainText(m.firstSteps.steps.profile);
   // Pas de grille vide : un état qui dit quoi faire.
   await expect(page.getByText(o.emptyGroup)).toBeVisible();
@@ -181,7 +193,8 @@ test("un coach neuf crée son espace, invite, fait le tour et suit ses premiers 
   );
   await page.reload({ waitUntil: "networkidle" });
   await expect(guideCard(page).locator("[aria-current=step]")).toContainText(m.firstSteps.steps.validate);
-  await expect(guideCard(page)).toContainText(o.guide.steps.validate.detail);
+  await guideCard(page).getByRole("button", { name: m.account.firstSteps.expand }).click();
+  await expect(guideCard(page).getByText(o.guide.steps.validate.detail)).toBeVisible();
 
   // « Essaie avec ton propre téléphone » : l'athlète rejoint par le lien, valide la séance du jour.
   const athlete = await joinAsAthlete(browser, await groupLink(page), "Essai");

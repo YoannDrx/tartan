@@ -54,21 +54,8 @@ export default async function SuiviPage({
       <PageHeader
         title={m.coach.trackingTitle}
         actions={
-          <>
-            {space.progressionEnabled ? (
-              <Button asChild size="sm" variant="secondary">
-                <Link href={`/analyse${groupe ? `?target=group:${groupe}` : ""}`}>{m.analysis.title}</Link>
-              </Button>
-            ) : null}
-            <Button asChild size="sm" variant="secondary">
-              <a
-                href={`/api/v1/orgs/${organizationId}/tracking/export?from=${week}&to=${addDays(week, 6)}${groupe ? `&groupId=${groupe}` : ""}`}
-                download
-              >
-                {m.coach.exportCsv}
-              </a>
-            </Button>
-            <Button asChild size="sm" className="order-first desktop:order-none">
+          <div className="flex max-w-full flex-wrap items-center gap-2">
+            <Button asChild size="sm" className="max-tablet:px-3">
               <Link
                 href={newSessionHref({
                   date: defaultDateForWeek(week, todayIso()),
@@ -80,7 +67,25 @@ export default async function SuiviPage({
                 {m.coach.newSession}
               </Link>
             </Button>
-          </>
+            {space.progressionEnabled ? (
+              <Button asChild size="sm" variant="secondary" className="max-tablet:px-2">
+                <Link href={`/analyse${groupe ? `?target=group:${groupe}` : ""}`} aria-label={m.analysis.title}>
+                  <span className="tablet:hidden">{w.tracking.analysisShort}</span>
+                  <span className="max-tablet:hidden">{m.analysis.title}</span>
+                </Link>
+              </Button>
+            ) : null}
+            <Button asChild size="sm" variant="secondary" className="max-tablet:px-2">
+              <a
+                href={`/api/v1/orgs/${organizationId}/tracking/export?from=${week}&to=${addDays(week, 6)}${groupe ? `&groupId=${groupe}` : ""}`}
+                download
+                aria-label={m.coach.exportCsv}
+              >
+                <span className="tablet:hidden">{w.tracking.exportShort}</span>
+                <span className="max-tablet:hidden">{m.coach.exportCsv}</span>
+              </a>
+            </Button>
+          </div>
         }
       />
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -88,8 +93,8 @@ export default async function SuiviPage({
           label={m.coach.weekOf(formatDayMonth(week))}
           previous={query({ semaine: addDays(week, -7), groupe })}
           next={query({ semaine: addDays(week, 7), groupe })}
-          previousLabel="Semaine précédente"
-          nextLabel="Semaine suivante"
+          previousLabel={w.tracking.previousWeek}
+          nextLabel={w.tracking.nextWeek}
         />
         {groups.length > 1 ? (
           <nav aria-label={w.tracking.groupFilter} className="flex max-w-full gap-2 overflow-x-auto py-1">

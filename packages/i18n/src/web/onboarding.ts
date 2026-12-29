@@ -88,7 +88,6 @@ export const onboarding = {
       done > 1 ? `${done} étapes faites sur ${total}` : `${done} étape faite sur ${total}`,
     next: "Prochaine étape",
     done: "Fait",
-    close: "Refermer",
     closeLabel: "Refermer la carte des premiers pas",
     closed: "Carte refermée. Tes premiers pas restent dans le menu des réglages.",
     reopen: "Remettre la carte sur le suivi",
