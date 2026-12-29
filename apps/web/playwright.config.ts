@@ -70,6 +70,13 @@ export default defineConfig({
             RESEND_API_KEY: "",
             // Sans prestataire, chaque e-mail est déposé dans ce dossier : le parcours suit le vrai lien.
             E2E_MAIL_DIR: MAIL_DIR,
+            // La recette du catalogue vérifie le repli sans lecture signée, même si le poste a des clés Mux.
+            MUX_SIGNING_KEY_ID: "",
+            MUX_SIGNING_PRIVATE_KEY: "",
+            // Les invitations de recette ne contactent ni le stockage privé ni Apple.
+            BETA_INVITES_ENABLED: "false",
+            BETA_APK_READ_WRITE_TOKEN: "",
+            BETA_ASC_PRIVATE_KEY: "",
             MUX_TOKEN_ID: process.env.E2E_VIDEO_ENABLED === "true" ? "mux-local-test" : "",
             MUX_TOKEN_SECRET: process.env.E2E_VIDEO_ENABLED === "true" ? "mux-local-test" : "",
             MUX_BASE_URL: process.env.E2E_VIDEO_ENABLED === "true" ? "http://127.0.0.1:3103" : "",

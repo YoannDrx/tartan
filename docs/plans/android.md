@@ -8,7 +8,7 @@ Projet Firebase et `GOOGLE_SERVICES_JSON` sur EAS. Clé de signature Android sur
 
 ## APK privé et liens Android
 
-L’APK du profil `beta-apk` fonctionne indépendamment du compte Play. Le profil `beta` produit un AAB destiné au store. Lire [la procédure de distribution](../reference/betas.md). Le certificat de l’APK 28 sert aux liens hors Play. Conserver cette empreinte en ajoutant celle de Play App Signing. Vérifier les deux domaines après déploiement.
+L’APK du profil `beta-apk` fonctionne indépendamment du compte Play. Le profil `beta` produit un AAB destiné au store. Lire [la procédure de distribution](../reference/betas.md). Les APK 28 et 29 portent le même certificat pour les liens hors Play. Le 29 est préparé dans le stockage privé et attend la publication. Conserver cette empreinte en ajoutant celle de Play App Signing. Vérifier les deux domaines après déploiement.
 
 L’ancien correctif media3 visait Expo 55. Pour Expo 58, vérifier la lecture après une capture, la reprise après interruption, les tracés et l’export sur appareil. Un export Metro ne teste pas le lecteur Android.
 

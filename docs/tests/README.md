@@ -87,10 +87,12 @@ Hors CI ordinaire : sandbox Stripe, `eval:planner --live`, captures et recette s
 | `RUN_STRIPE_BROWSER=1` | Ajoute les deux parcours Chrome sur Checkout, facture et portail réels de sandbox, hors CI |
 | `CAPTURE_BASE_URL` | Mode captures : sans serveur ni réinitialisation |
 | `VIDEO_DEV_MP4_URL` | Clip local à la place de Mux, inerte en production |
-| `E2E_SHOTS_DIR` | Dossier, hors dépôt, où `video-fullscreen` range ses captures de recette ; sans elle, aucune capture |
-| `E2E_VIDEO_ENABLED=true` | Lance le SDK Mux simulé et les webhooks de recette locale ; activé dans la CI principale. |
+| `E2E_SHOTS_DIR` | Dossier hors dépôt des captures de recette vidéo et installation |
+| `E2E_VIDEO_ENABLED=true` | Dirige le SDK Mux vers le serveur simulé et active les webhooks de recette comme en CI. Les clés de lecture du poste sont neutralisées pour tester le repli sur le geste et la photo. |
 
 ## Pièges
+
+- Le serveur Playwright coupe les invitations de bêta et neutralise l’accès au stockage privé et la clé privée Apple. L’accord iOS du test d’installation est simulé en base. Pour le parcours `catalog-video`, la présence d’une clé de lecture locale rendrait la vidéo fictive prioritaire et masquerait la photo à vérifier.
 
 - Hors CI, `reuseExistingServer` réutilise un serveur déjà lancé sur le port des parcours (3100, ou `E2E_PORT`), avec ses variables : arrête-le avant de changer de drapeau.
 - `globalSetup` fait un `prisma migrate reset --force` de la base E2E à chaque lancement.

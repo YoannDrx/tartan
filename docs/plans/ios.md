@@ -8,7 +8,7 @@ Application `coach.tartan.app`, iPhone seul, version 1.1.0, Expo 58, iOS 16.4 mi
 - Fiche App Store Connect 1.1.0 : nom, sous-titre, catégories, classification 18+, gratuit, France, URL de confidentialité, publication manuelle.
 - App Privacy saisi, non publié.
 - 8 captures 1320 × 2868, envoyées. Elles sont dans `apps/mobile/store/ios`.
-- Archive 1.1.0 (35) du 1er décembre construite avec le SDK iOS 27.2 et transmise selon le journal. Contrôler dans App Store Connect la date limite, le groupe externe et la revue. Les changements natifs de décembre nécessitent un nouveau binaire. Voir [la procédure de distribution](../reference/betas.md).
+- Archive 1.1.0 (35) du 1er décembre construite avec le SDK iOS 27.2 et transmise selon le journal. Contrôler dans App Store Connect la date limite, le groupe externe et la revue. Le nouveau binaire 36 du 29 décembre est compilé et signé. Sa transmission et son traitement restent à vérifier. Voir [la procédure de distribution](../reference/betas.md).
 - `ITSAppUsesNonExemptEncryption` à `false`. Suppression de compte dans l'app. Signalement et blocage.
 
 ## Contrôles de publication à rejouer sur le candidat

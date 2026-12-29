@@ -4,14 +4,14 @@ Mis à jour le 29 décembre 2026. Toute PR qui change un état met ce fichier à
 
 ## Décision de diffusion
 
-**Web en ligne. Distribution mobile du groupe à retenir.** L’[audit de décembre](tests/audit-decembre.md) détaille les preuves par fonction, les écarts et l’ordre de recette. [Procédure de bêta](reference/betas.md) pour le responsable de diffusion. [Journal](JOURNAL.md) pour la passation.
+**Web en ligne. Diffusion au groupe en attente.** L’[audit de décembre](tests/audit-decembre.md) détaille les preuves par fonction, les écarts et l’ordre de recette. [Procédure de bêta](reference/betas.md) pour le responsable de diffusion. [Journal](JOURNAL.md) pour la passation.
 
 | Surface | Constat du 29 décembre | Prochaine preuve |
 | --- | --- | --- |
 | Production | `app.tartan.coach` sert `0aca92e8`, comme `main` au début du contrôle. Santé HTTP 200. Les deux créations de compte sont proposées par l’API, conformément à la décision du 23 novembre. Aucun réglage d’inscription modifié. | Après accord et fusion, comparer le SHA, vérifier les journaux et tester l’accès au lien commun. |
-| Preview stable | `ff4156aa`, 71 commits derrière la référence de départ. | Vérifier le SHA de la Preview de la PR avant chaque recette. |
-| iOS | 1.1.0 (35) du 1er décembre, Expo 58, SDK iOS 27.2. Envoi à App Store Connect consigné dans le journal. Aucune preuve récente d’accès externe. | Vérifier le candidat retenu dans App Store Connect, le groupe, la revue, puis installer sur iPhone. |
-| Android | APK 1.1.0 (28) signé et vérifié dans le stockage privé. Aucune version publiée en table au contrôle. L’éventuel fichier de repli reste à identifier. | Vérifier le candidat retenu dans Admin › Testeurs, sa signature et sa version, puis installation et mise à jour réelles. Aucun lien Play configuré observé. |
+| Preview stable | `ff4156aa`, 71 commits derrière la référence de départ. | La Preview de la PR 223 à `553b45ff` répond en bonne santé, avec les deux inscriptions fermées. Vérifier le SHA après chaque mise à jour. |
+| iOS | Archive 1.1.0 (36) construite le 29 décembre, signature contrôlée, SDK iOS 27.2. Le dernier envoi consigné à App Store Connect reste le 35. | Transmettre le 36 après validation, contrôler groupe et revue dans App Store Connect, puis installer sur iPhone. |
+| Android | APK 1.1.0 (29) signé, déposé et relu dans le stockage privé le 29 décembre. Même certificat que le 28. Aucune publication en table au contrôle. Fichier de repli non vérifié. | Contrôler le 29 dans Admin › Testeurs et les destinataires avant publication, puis installation et mise à jour réelles. Aucun lien Play configuré observé. |
 | Liens profonds | Association Apple disponible sur les deux domaines. Association Android en 404. Empreinte du certificat APK ajoutée à `ANDROID_SHA256_FINGERPRINTS` sur Vercel Production, sans redéploiement. | Réponse 200 sur les deux domaines après déploiement, puis ouverture d’une invitation sur appareil. |
 | Lot en cours | Branche `fix/recette-groupe-decembre`. Accès par compte vérifié, suivi compact, libellés de connexion, mouvements réduits, copies du planificateur et dépendances. | [Preuves et candidats du lot](tests/audit-decembre.md). Les versions 35 et 28 ne contiennent pas ce lot. |
 
