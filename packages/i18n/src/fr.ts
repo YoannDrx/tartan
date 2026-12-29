@@ -705,13 +705,13 @@ export const fr = {
   },
   auth: {
     signInTitle: "Connexion",
-    signInLead: "Une seule app pour le coach et ses athlètes.",
-    createTitle: "Crée ton espace coach",
+    signInLead: "Retrouve tes séances et ton groupe.",
+    createTitle: "Crée ton compte",
     createLead: (athletes: number) =>
       `Gratuit jusqu'à ${athletes} athlètes, sans carte bancaire. Un lien arrive par e-mail pour commencer.`,
     createSubmit: "Recevoir mon lien pour commencer",
-    createPrompt: "Pas encore d'espace ?",
-    createLink: "Créer mon espace coach",
+    createPrompt: "Pas encore de compte ?",
+    createLink: "Créer mon compte",
     signInPrompt: "Tu as déjà un compte ?",
     withApple: "Continuer avec Apple",
     withGoogle: "Continuer avec Google",
@@ -1196,6 +1196,8 @@ export const fr = {
       adjustHint: "Une modification à la fois. Ce que tu as retouché à la main est gardé. Sans quota supplémentaire.",
       adjustSend: "Ajuster la séance",
       adjustCount: (used: number, limit: number) => `${used} ajustement${used > 1 ? "s" : ""} sur ${limit}`,
+      manualAdjustment:
+        "Tu peux modifier cette séance à la main. Les ajustements IA sont réservés à la proposition d’origine.",
       adjustLimit: "Les cinq ajustements sont utilisés. Modifie la séance directement ci-dessus.",
       edit: "Modifier la demande",
       create: "Créer le brouillon",
@@ -2191,6 +2193,8 @@ export const fr = {
     // Les premiers pas du coach.
     firstSteps: {
       cardTitle: "Pour démarrer",
+      expand: "Voir les étapes",
+      fold: "Replier les étapes",
       lap: (done: number, total: number) =>
         done > 1 ? `${done} étapes faites sur ${total}` : `${done} étape faite sur ${total}`,
       next: "Prochaine étape",

@@ -68,7 +68,12 @@ const Steps = ({ state }: { state: OnboardingResponse }) => {
           <View key={step.key} testID={`first-step-${step.key}`} style={{ gap: space.sm }}>
             <View style={{ flexDirection: "row", gap: space.md, alignItems: "flex-start" }}>
               <Lane n={index + 1} done={step.done} next={isNext} />
-              <View style={{ flex: 1, gap: 2 }} accessible accessibilityLabel={f.stepState(title, stateLabel)}>
+              <View
+                style={{ flex: 1, gap: 2 }}
+                accessible
+                accessibilityLabel={f.stepState(title, stateLabel)}
+                accessibilityHint={step.done ? undefined : f.steps[step.key].detail}
+              >
                 <T variant="smallStrong">{title}</T>
                 <T variant="caption" tone="muted">
                   {step.done ? f.done : isNext ? `${f.next} · ${f.steps[step.key].detail}` : f.steps[step.key].detail}
@@ -159,6 +164,7 @@ export const FirstStepsCard = ({
 }) => {
   const update = useUpdateOnboarding(orgId);
   const router = useRouter();
+  const [expanded, setExpanded] = useState(variant === "page");
   const [notice, setNotice] = useState<string | null>(null);
   return (
     <Card testID="first-steps-card">
@@ -175,10 +181,24 @@ export const FirstStepsCard = ({
           </T>
         </View>
       </View>
-      <Steps state={state} />
-      <Divider />
-      <OptionalSteps state={state} orgId={orgId} />
       {variant === "suivi" ? (
+        <Button
+          testID="first-steps-toggle"
+          label={expanded ? f.fold : f.expand}
+          expanded={expanded}
+          variant="ghost"
+          compact
+          onPress={() => setExpanded(!expanded)}
+        />
+      ) : null}
+      {expanded ? (
+        <>
+          <Steps state={state} />
+          <Divider />
+          <OptionalSteps state={state} orgId={orgId} />
+        </>
+      ) : null}
+      {variant === "suivi" && expanded ? (
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.sm, minHeight: TOUCH }}>
           {/* Le tour de piste ne s'ouvre jamais seul : il ne recouvre ni le suivi ni ses flux de test. */}
           {state.tourDue ? (
@@ -203,7 +223,7 @@ export const FirstStepsCard = ({
             }}
           />
         </View>
-      ) : state.dismissedAt ? (
+      ) : variant === "page" && state.dismissedAt ? (
         <Button
           testID="first-steps-reopen"
           label={f.reopen}

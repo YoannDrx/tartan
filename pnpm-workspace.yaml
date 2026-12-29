@@ -18,7 +18,19 @@ onlyBuiltDependencies:
 # Alertes Dependabot : versions corrigées imposées aux dépendances indirectes (Expo, @vercel/blob).
 # zod 3 reste pour @expo/cli, qui n'a pas de version 3 corrigée et ne sert qu'aux outils de développement.
 overrides:
-  node-forge@<1.4.3: ^1.4.3
+  node-forge@<1.5.0: ^1.5.0
   glob@>=9.0.0 <14.0.2: ^14.0.2
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  minimatch@>=7.0.0 <11.0.10: ^11.0.10
   zod@>=4.0.0 <4.6.6: ^4.6.6
+  cross-spawn@>=7 <7.1.1: ^7.1.1
+  effect@>=3 <3.22.1: ^3.22.1
+  ws@>=7 <7.5.14: ^7.5.14
+  ws@>=8 <8.23.0: ^8.23.0
+  semver@>=6 <6.3.2: ^6.3.2
+  semver@>=7 <7.8.6: ^7.8.6
+  mysql2@>=3 <3.25.0: ^3.25.0
+  parse5@>=8 <8.1.1: ^8.1.1
+  terser@>=5 <5.51.3: ^5.51.3
+  # Le parseur CSS de react-native-svg conserve css-select 5 et ses dépendances non corrigées.
+  react-native-svg@15.16.0>css-select: 7.0.0
+  htmlparser2@>=8 <11>domutils: 4.1.2

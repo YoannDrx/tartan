@@ -799,7 +799,9 @@ export function NativePlannerResult({
                   onRemember={onRemember}
                 />
               ))}
-              {drafts && !complete.length ? (
+              {drafts && !complete.length && proposal.adjustmentAvailable === false ? (
+                <T tone="muted">{t.manualAdjustment}</T>
+              ) : drafts && !complete.length ? (
                 <Fold
                   title={t.adjust}
                   detail={t.adjustCount(adjustments, PLANNER_MAX_ADJUSTMENTS)}

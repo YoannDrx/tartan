@@ -1,5 +1,6 @@
 import { ChevronRight } from "./icons";
 import { tokens, type FeedbackCue } from "@tartan/design-tokens";
+import { useReducedMotion } from "../lib/reduced-motion";
 import { playFeedback } from "../lib/feedback";
 import { m } from "@tartan/i18n";
 import type { SessionType } from "@tartan/contracts";
@@ -98,6 +99,7 @@ export const Button = ({
   testID,
 }: ButtonProps) => {
   const p = usePalette();
+  const motionAllowed = useReducedMotion() === false;
   // Sur un monde : l'accent et un contour plein. Sur l'encre : l'accent et une rangée surélevée.
   const raised = p.outlined
     ? { bg: "transparent", border: p.lane, borderWidth: 2 }
@@ -146,7 +148,7 @@ export const Button = ({
           gap: space.sm,
           opacity: off ? 0.55 : pressed ? 0.85 : 1,
           // La pression se sent : le bouton s'enfonce un instant.
-          transform: [{ scale: pressed && !off ? 0.97 : 1 }],
+          transform: [{ scale: motionAllowed && pressed && !off ? 0.97 : 1 }],
           overflow: "hidden",
         },
         style,
@@ -191,6 +193,7 @@ export const IconButton = ({
   testID,
 }: IconButtonProps) => {
   const p = usePalette();
+  const motionAllowed = useReducedMotion() === false;
   const bg = {
     plain: "transparent",
     filled: p.raised,
@@ -221,7 +224,7 @@ export const IconButton = ({
         alignItems: "center",
         justifyContent: "center",
         opacity: disabled ? 0.45 : pressed ? 0.7 : 1,
-        transform: [{ scale: pressed && !disabled ? 0.94 : 1 }],
+        transform: [{ scale: motionAllowed && pressed && !disabled ? 0.94 : 1 }],
       })}
     >
       <Icon size={20} color={fg} strokeWidth={2.2} accessibilityElementsHidden importantForAccessibility="no" />
@@ -242,6 +245,7 @@ type ChipProps = {
 // Pastille de filtre : 36 de haut, cible tactile portée à 44.
 export const Chip = ({ label, active, onPress, accessibilityLabel, minWidth, tall, testID }: ChipProps) => {
   const p = usePalette();
+  const motionAllowed = useReducedMotion() === false;
   const height = tall ? TOUCH : 36;
   return (
     <Pressable
@@ -268,7 +272,7 @@ export const Chip = ({ label, active, onPress, accessibilityLabel, minWidth, tal
         alignItems: "center",
         justifyContent: "center",
         opacity: pressed ? 0.8 : 1,
-        transform: [{ scale: pressed ? 0.96 : 1 }],
+        transform: [{ scale: motionAllowed && pressed ? 0.96 : 1 }],
       })}
     >
       <Text
