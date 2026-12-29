@@ -6,11 +6,13 @@ Paquet `coach.tartan.app`, API 36. Textes et formulaires : [fiches-stores](../re
 
 Projet Firebase et `GOOGLE_SERVICES_JSON` sur EAS. Clé de signature Android sur EAS. Bannière 1024 × 500 dans `apps/mobile/store/android`. Icône 512 × 512. Compilation Android vérifiée en CI à chaque PR mobile. Les pages `/mobile/*` sont sans prix.
 
-## Lecture vidéo : media3 et CameraX
+## APK privé et liens Android
 
-`react-native-vision-camera` tire CameraX 1.7 (alpha), qui hisse toutes les bibliothèques media3 en 1.9. `expo-video` 55 est compilé contre media3 1.8 : sans correctif, la première vidéo lue ferme l'app (`AbstractMethodError` sur `LoadControl.getAllocator(PlayerId)`). Le patch `patches/expo-video@55.0.21.patch` ajoute cette méthode, et `expo-video` est compilé depuis ses sources sur Android (`buildFromSource` dans `apps/mobile/package.json`). À chaque montée d'`expo-video`, pnpm refuse le patch : vérifier alors si la nouvelle version vise media3 1.9, et retirer patch et `buildFromSource` si oui. Vérifié sur émulateur le 13 novembre 2026, pas encore sur un téléphone.
+L’APK du profil `beta-apk` fonctionne indépendamment du compte Play. Le profil `beta` produit un AAB destiné au store. Lire [la procédure de distribution](../reference/betas.md). Le certificat de l’APK 28 sert aux liens hors Play. Conserver cette empreinte en ajoutant celle de Play App Signing. Vérifier les deux domaines après déploiement.
 
-## Le blocage à lever d'abord
+L’ancien correctif media3 visait Expo 55. Pour Expo 58, vérifier la lecture après une capture, la reprise après interruption, les tracés et l’export sur appareil. Un export Metro ne teste pas le lecteur Android.
+
+## Incident de configuration résolu en novembre
 
 Les builds EAS échouaient à l'étape « Read app config » (`expo config --json --full --type public` : « Unexpected token '{' »), alors que le même commit se construisait en local.
 
@@ -40,7 +42,7 @@ corepack pnpm --filter @tartan/mobile exec eas build --profile production --plat
 | G2 | Créer le compte Play Console, déclarer le statut de commerçant, créer l'app | Fondateur | App visible dans la console |
 | G3 | Compte de service Firebase, importé en FCM V1 : `eas credentials -p android` | Fondateur | Push reçu sur un Android physique |
 | G4 | Compte de service Play, importé sur EAS pour `eas submit` | Fondateur | `eas submit` accepté |
-| G5 | Corriger le build (bloc ci-dessus, tâche M1 de l'état) | Agent | AAB signé |
+| G5 | Vérifier le build AAB depuis le commit retenu | Agent | AAB signé |
 | G6 | Captures 1080 × 1920, au moins quatre ([procédure](../exploitation/captures.md)) | Agent | Ratio inférieur à 2:1 |
 | G7 | Envoyer l'AAB sur le canal interne | Agent, fondateur | Installable depuis Play |
 | G8 | Relever l'empreinte SHA-256 de signature Play, la poser dans `ANDROID_SHA256_FINGERPRINTS`, redéployer | Fondateur | `assetlinks.json` répond 200, lien universel ouvert dans l'app |

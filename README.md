@@ -6,6 +6,8 @@ Monorepo pnpm : `apps/web` (Next.js 16 : site, application et API), `apps/mobile
 
 Produit : [PRODUCT.md](PRODUCT.md). Identité : [DESIGN.md](DESIGN.md). Règles de développement : [AGENTS.md](AGENTS.md). État et plans : [docs/README.md](docs/README.md).
 
+Pour préparer un groupe de test, lire [l’audit du 29 décembre](docs/tests/audit-decembre.md) puis [la procédure Android et TestFlight](docs/reference/betas.md). La page d’installation et l’invitation à rejoindre un groupe sportif ont des rôles différents.
+
 ## Démarrer en local
 
 Prérequis : Node indiqué par `.nvmrc`, Corepack, Postgres 17 (`brew install postgresql@17`).

@@ -89,6 +89,8 @@ La couleur des séances et catégories sert la lecture du calendrier ; une spéc
 ## Composants et parcours
 
 - Une action principale explicite par étape ; publication principale, brouillon secondaire, options avancées regroupées.
+- Sur le suivi, rendre visibles ensemble la création, l’analyse activée et l’export à 390 px. Les libellés courts conservent un nom accessible explicite. Afficher la progression des premiers pas en résumé et la liste complète à la demande.
+- Sur la page d’installation, présenter d’abord la plateforme du téléphone quand elle est disponible. Distinguer une invitation en attente, l’ouverture de TestFlight et l’accès effectif à Tartan.
 - Boutons secondaires sobres, contours et focus visibles sur leur surface réelle.
 - Champs avec libellé permanent, erreur proche et annoncée, clavier suivant le thème ; les valeurs ne disparaissent pas sur une erreur.
 - Entrée (connexion, création de compte, invitation) : l'adresse d'abord, puis deux chemins de même taille, sans mode caché : le mot de passe en action principale, le lien reçu par e-mail juste dessous. Un champ de mot de passe se relit d'un bouton avant l'envoi. Après l'envoi d'un lien, l'écran d'attente rappelle l'adresse, propose le renvoi et le changement d'adresse, et dit quoi faire si rien n'arrive. Aucun message ne dit si un compte existe.

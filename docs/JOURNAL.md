@@ -2,6 +2,14 @@
 
 Chaque agent ajoute une entrée en haut, à la fin de son travail. Cinq lignes suffisent. L'état d'avancement reste dans [ETAT.md](ETAT.md) : ici, seulement ce qu'un autre agent doit savoir pour reprendre.
 
+## Codex, audit du pilote et distribution privée · 29 décembre 2026
+
+Branche `fix/recette-groupe-decembre` créée depuis `origin/main` à `0aca92e8`. La branche divergente `test/recette-testeurs` reste intacte.
+[Audit et preuves](tests/audit-decembre.md), [procédure de bêta](reference/betas.md). Suivi compact, connexion commune, accès de groupe contrôlé, édition manuelle des copies IA et mouvement réduit natif.
+Installation figée, types, lint, design, 7 480 tests, exports Metro et parcours web ciblés. Monter les nouvelles versions sur appareil avant diffusion.
+EAS iOS 36 et APK 29 lancés sans soumission automatique. Empreinte du certificat APK ajoutée sur Vercel Production, vérifier les deux domaines après déploiement.
+Aucune invitation envoyée. Reprendre par la revue Apple, la confirmation du binaire servi et la recette physique avec le fondateur.
+
 ## Claude, parcours de la séance ouverte · 1er décembre 2026
 
 Branche `test/transition-page-posee`. Un parcours qui mesure une transition de vue doit partir d'une page posée : React révèle le contenu diffusé par une transition à lui (`$RV` du rendu serveur, jusqu'à 2,3 s après la navigation, plus 500 ms d'attente des polices et images), et `networkidle` ne l'attend pas. `recordTransitions` attend qu'il ne reste ni commentaire `$?` ou `$~`, ni `document.__reactViewTransition`, ni animation `::view-transition`. Pour lire une trace en échec : `<html> intercepts pointer events` dans le journal du clic signale une transition en cours. Pour reproduire, ralentir la page par CDP (`Emulation.setCPUThrottlingRate`, 6). Constat non corrigé : malgré `pointer-events: none` sur `::view-transition`, le clic de Playwright est refusé pendant une transition ; l'effet sur un vrai doigt n'est pas vérifié.

@@ -2,7 +2,7 @@
 
 Les volumes et résultats datés vivent dans [ETAT.md](../ETAT.md), avec le commit, le runtime et les limites de preuve ; ils ne sont pas une garantie de couverture exhaustive. Les comptes sont dans [comptes.md](comptes.md), les tests à écrire dans [automatisation.md](automatisation.md).
 
-Le [tableau de recette du lancement testeurs](recette-lancement-testeurs.md) suit les preuves du planificateur, de la bibliothèque et des invitations.
+L’[audit de décembre](audit-decembre.md) donne les résultats par parcours et les limites de preuve. Le [tableau du lancement de novembre](recette-lancement-testeurs.md) reste une référence historique. Pour vérifier le lien commun en local, lancer `E2E_PROD=1 corepack pnpm test:e2e installation.spec --project=desktop`. Le parcours change trois fois la largeur. L’autorisation Apple est simulée et le test ne demande aucune clé de fournisseur.
 
 ## Les niveaux
 

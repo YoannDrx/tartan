@@ -78,6 +78,8 @@ API, pour le web et le mobile : `GET` et `PATCH /api/v1/orgs/[orgId]/onboarding`
 
 ### La carte « Pour démarrer »
 
+Sur le tableau de bord du coach, le résumé montre la progression. « Voir les étapes » ouvre la liste sur place et « Replier les étapes » rend la place au suivi. La page dédiée conserve la liste ouverte. Même comportement dans l’application native. L’ordre et les conditions de réussite restent inchangés.
+
 Sur `/suivi` et sur `/premiers-pas` (`coach-guide.tsx`). Le tour de piste (`TrackLap`) montre la part courue, que la carte dit aussi en toutes lettres (« 2 étapes faites sur 5 »). La prochaine étape est marquée.
 
 | Étape                            | Faite quand                                   | Sur place                                                                                                |

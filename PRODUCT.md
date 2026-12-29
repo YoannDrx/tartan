@@ -131,6 +131,10 @@ Découverte (gratuite), Coach et Club. Les prix et les plafonds ont une seule so
 - Web (Next.js, `apps/web`) : desktop coach pour planifier, version mobile pour ouvrir une invitation sans installation, site tartan.coach.
 - iOS et Android (Expo, `apps/mobile`) : athlètes et coachs sur le terrain, caméra, notifications, hors ligne.
 
+### Accès du groupe de test
+
+L’invitation à tester l’application et l’invitation à rejoindre un groupe sportif accordent des droits distincts. Un testeur peut installer Tartan sans rejoindre un club. Un athlète peut ouvrir une séance web sans installer la bêta. Le lien commun d’installation retrouve les invitations actives du compte vérifié. Le lien personnel reste privé. Voir [la procédure de distribution](docs/reference/betas.md).
+
 ## Ton
 
 Côté athlète : tutoiement, phrases courtes, encourageant sans infantiliser (« Séance validée, bien joué »). Côté coach : sobre et précis, vocabulaire du métier (RPE, 1RM, contacts au sol, appel, impulsion). Les messages importants sont signés du coach.
