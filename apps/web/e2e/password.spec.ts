@@ -85,7 +85,7 @@ test("un coach s'inscrit avec un mot de passe, confirme son adresse, puis revien
 
   // En mode création, l'adresse d'abord, puis deux chemins visibles ; l'action principale crée le compte.
   await page.goto("/connexion?creer=1", { waitUntil: "networkidle" });
-  await expect(page.getByRole("heading", { name: "Crée ton espace coach" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: m.auth.createTitle })).toBeVisible();
   await expect(page.getByRole("button", { name: w.auth.create.withPassword, exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: w.auth.create.withLink, exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: w.auth.signIn.submit, exact: true })).toHaveCount(0);

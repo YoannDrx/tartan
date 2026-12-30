@@ -1,5 +1,9 @@
 // Suivi du coach.
 export const tracking = {
+  analysisShort: "Analyse",
+  exportShort: "Exporter",
+  previousWeek: "Semaine précédente",
+  nextWeek: "Semaine suivante",
   groupFilter: "Filtrer par groupe",
   notConcerned: "Non concerné",
   // Un grand groupe : retrouver quelqu'un par son nom, et la liste rendue par tranches.

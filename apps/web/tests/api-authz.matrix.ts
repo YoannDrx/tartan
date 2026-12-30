@@ -1388,7 +1388,8 @@ export const MATRICE: Row[] = [
 export const ROUTES_PUBLIQUES: PublicRow[] = [
   {
     route: "GET /installation/apk",
-    pourquoi: "Téléchargement privé sur jeton individuel de bêta ; sans invitation active il est refusé.",
+    pourquoi:
+      "Invitation active obligatoire via lien personnel ou session vérifiée du compte invité. Droit Android relu au téléchargement.",
     anonyme: 403,
   },
   { route: "GET /api/live", pourquoi: "Sonde de disponibilité, sans donnée ni lecture de base.", anonyme: 200 },

@@ -362,7 +362,19 @@ export async function getPlannerProposal(userId: string, organizationId: string,
   const confirmed = readSelections(row).flatMap((receipt) => receipt.items);
   const linkedIds = row.draftIds ? plannerProposalResponse.shape.draftIds.unwrap().parse(row.draftIds) : confirmed;
   const state = await effectiveState(row, now);
+  // Une copie n’a pas d’opération initiale à laquelle rattacher un ajustement.
+  // Le contrôle transactionnel de la réservation reste la source de vérité.
+  const [failure, original] = await Promise.all([
+    lastFailure(row),
+    state === "proposal"
+      ? prisma.aiPlannerOperation.findUnique({
+          where: { organizationId_id: { organizationId, id }, actorId: userId, kind: "proposal", state: "succeeded" },
+          select: { id: true },
+        })
+      : null,
+  ]);
   return plannerProposalResponse.parse({
+    ...(state === "proposal" ? { adjustmentAvailable: Boolean(original) } : {}),
     actions: actionsFor(state),
     calendar,
     ...(staged
@@ -374,7 +386,7 @@ export async function getPlannerProposal(userId: string, organizationId: string,
         }
       : {}),
     availableEquipment: bindings.hints?.equipment ?? bindings.space?.equipment,
-    failure: await lastFailure(row),
+    failure,
     id: row.id,
     version: row.version,
     state,

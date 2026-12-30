@@ -1,4 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
+import { NextRequest } from "next/server";
+import { GET as downloadApk } from "../app/(public)/installation/apk/route";
 import { currentApk, publishApk } from "@/server/beta-apk.service";
 import { recordBetaUse, recordBetaEvent } from "@/server/beta-testers.service";
 import { getActorFrom } from "@/lib/session";
@@ -8,7 +10,14 @@ import { env } from "@/lib/env";
 import { outbox } from "@/lib/mail";
 import { prisma } from "@/lib/prisma";
 import { deriveToken } from "@/lib/tokens";
-import { betaAccess, changeBeta, dispatchBeta, inviteBeta, listBeta } from "@/server/beta-testers.service";
+import {
+  accountBetaToken,
+  betaAccess,
+  changeBeta,
+  dispatchBeta,
+  inviteBeta,
+  listBeta,
+} from "@/server/beta-testers.service";
 import { flushEmailOutbox } from "@/server/email-outbox.service";
 import { recordStepUp } from "@/server/admin-step-up.service";
 import { makeUser } from "./helpers";
@@ -42,6 +51,55 @@ afterEach(() => {
   });
 });
 describe("invitations de bêta", () => {
+  it("réserve le lien commun au compte invité, vérifié et actif", async () => {
+    const admin = await operator();
+    const user = await makeUser("Invité");
+    const now = new Date();
+    const row = await inviteBeta(admin, user.email, "android", now);
+    expect(await accountBetaToken(null)).toBeNull();
+    expect(await accountBetaToken({ ...admin, email: user.email })).toBeNull();
+    const token = await accountBetaToken(user);
+    expect(token).toBe(deriveToken("beta-install-v1", row.tokenId));
+    expect(await accountBetaToken(user, row.expiresAt)).toBeNull();
+    const where = { id: user.userId };
+    await prisma.user.update({ where, data: { emailVerified: false } });
+    expect(await accountBetaToken(user)).toBeNull();
+    await prisma.user.update({ where, data: { emailVerified: true, suspendedAt: now } });
+    expect(await accountBetaToken(user)).toBeNull();
+    await prisma.user.update({ where, data: { suspendedAt: null } });
+    await changeBeta(admin, row.id, row.version, "revoke");
+    expect(await accountBetaToken(user)).toBeNull();
+    expect(await betaAccess(token!)).toBeNull();
+  });
+  it("recontrôle la session et le retrait avant de servir un APK par le lien commun", async () => {
+    const admin = await operator();
+    const user = await makeUser("Installation");
+    const row = await inviteBeta(admin, user.email, "android");
+    const session = await sessionCookie(user.email);
+    const get = (cookie: string) =>
+      downloadApk(
+        new NextRequest("https://tartan.test/installation/apk", {
+          headers: { cookie: "tartan_beta=account; " + cookie },
+        }),
+      );
+    Object.assign(env(), {
+      BETA_APK_PATH: "test/app.apk",
+      BETA_APK_READ_WRITE_TOKEN: "fake",
+      BETA_APK_VERSION: "1.1.0",
+    });
+    blobRead
+      .mockReset()
+      .mockResolvedValueOnce({ statusCode: 200, stream: new Response("apk").body, blob: { size: 3 } });
+    const file = await get(session);
+    expect(file.status).toBe(200);
+    expect(file.headers.get("cache-control")).toBe("private, no-store");
+    expect(await file.text()).toBe("apk");
+    expect((await get("")).status).toBe(403);
+    expect((await get(await sessionCookie(admin.email))).status).toBe(403);
+    await changeBeta(admin, row.id, row.version, "revoke");
+    expect((await get(session)).status).toBe(403);
+    expect(blobRead).toHaveBeenCalledTimes(1);
+  });
   it("vérifie la passkey et refuse un utilisateur ordinaire", async () => {
     const u = await makeUser("Visiteur");
     await expect(listBeta(u)).rejects.toMatchObject({ status: 403 });

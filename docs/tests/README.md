@@ -2,7 +2,7 @@
 
 Les volumes et résultats datés vivent dans [ETAT.md](../ETAT.md), avec le commit, le runtime et les limites de preuve ; ils ne sont pas une garantie de couverture exhaustive. Les comptes sont dans [comptes.md](comptes.md), les tests à écrire dans [automatisation.md](automatisation.md).
 
-Le [tableau de recette du lancement testeurs](recette-lancement-testeurs.md) suit les preuves du planificateur, de la bibliothèque et des invitations.
+L’[audit de décembre](audit-decembre.md) donne les résultats par parcours et les limites de preuve. Le [tableau du lancement de novembre](recette-lancement-testeurs.md) reste une référence historique. Pour vérifier le lien commun en local, lancer `E2E_PROD=1 corepack pnpm test:e2e installation.spec --project=desktop`. Le parcours change trois fois la largeur. L’autorisation Apple est simulée et le test ne demande aucune clé de fournisseur.
 
 ## Les niveaux
 
@@ -87,10 +87,12 @@ Hors CI ordinaire : sandbox Stripe, `eval:planner --live`, captures et recette s
 | `RUN_STRIPE_BROWSER=1` | Ajoute les deux parcours Chrome sur Checkout, facture et portail réels de sandbox, hors CI |
 | `CAPTURE_BASE_URL` | Mode captures : sans serveur ni réinitialisation |
 | `VIDEO_DEV_MP4_URL` | Clip local à la place de Mux, inerte en production |
-| `E2E_SHOTS_DIR` | Dossier, hors dépôt, où `video-fullscreen` range ses captures de recette ; sans elle, aucune capture |
-| `E2E_VIDEO_ENABLED=true` | Lance le SDK Mux simulé et les webhooks de recette locale ; activé dans la CI principale. |
+| `E2E_SHOTS_DIR` | Dossier hors dépôt des captures de recette vidéo et installation |
+| `E2E_VIDEO_ENABLED=true` | Dirige le SDK Mux vers le serveur simulé et active les webhooks de recette comme en CI. Les clés de lecture du poste sont neutralisées pour tester le repli sur le geste et la photo. |
 
 ## Pièges
+
+- Le serveur Playwright coupe les invitations de bêta et neutralise l’accès au stockage privé et la clé privée Apple. L’accord iOS du test d’installation est simulé en base. Pour le parcours `catalog-video`, la présence d’une clé de lecture locale rendrait la vidéo fictive prioritaire et masquerait la photo à vérifier.
 
 - Hors CI, `reuseExistingServer` réutilise un serveur déjà lancé sur le port des parcours (3100, ou `E2E_PORT`), avec ses variables : arrête-le avant de changer de drapeau.
 - `globalSetup` fait un `prisma migrate reset --force` de la base E2E à chaque lancement.

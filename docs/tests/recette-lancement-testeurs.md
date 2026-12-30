@@ -1,5 +1,7 @@
 # Recette de lancement du planificateur Tartan
 
+**Archive du candidat de novembre.** Pour la décision de diffusion actuelle, lire [l’audit de décembre](audit-decembre.md) et [la procédure de distribution](../reference/betas.md).
+
 Le candidat de terrain a été déployé sur le web et la PWA le 25 novembre 2026 au commit `cdb6a0c4`. Vercel a servi cette version avec un point de santé à 200. Une visite anonyme de la console renvoie vers la connexion. Le téléchargement anonyme de l’APK répond 403.
 
 | Parcours | Codé | Testé automatiquement | Éprouvé en réel et suite à donner |

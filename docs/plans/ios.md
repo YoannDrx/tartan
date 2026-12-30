@@ -1,6 +1,6 @@
 # Plan : publier sur l'App Store
 
-Application `coach.tartan.app`, iPhone seul, version 1.1.0, Expo 55. Textes et formulaires : [fiches-stores](../reference/fiches-stores.md) ; bêta TestFlight externe (description, à tester, notes de revue) : [betas](../reference/betas.md). L'avancement est dans [../ETAT.md](../ETAT.md).
+Application `coach.tartan.app`, iPhone seul, version 1.1.0, Expo 58, iOS 16.4 minimum. Textes et formulaires : [fiches-stores](../reference/fiches-stores.md) ; bêta TestFlight externe (description, à tester, notes de revue) : [betas](../reference/betas.md). L'avancement est dans [../ETAT.md](../ETAT.md).
 
 ## Déjà en place
 
@@ -8,10 +8,10 @@ Application `coach.tartan.app`, iPhone seul, version 1.1.0, Expo 55. Textes et f
 - Fiche App Store Connect 1.1.0 : nom, sous-titre, catégories, classification 18+, gratuit, France, URL de confidentialité, publication manuelle.
 - App Privacy saisi, non publié.
 - 8 captures 1320 × 2868, envoyées. Elles sont dans `apps/mobile/store/ios`.
-- Archive 1.1.0 (12) envoyée à Apple. Elle contient l'accord OpenAI, mais pas les correctifs I1 et I2 : **à reconstruire depuis `main`** une fois ces correctifs fusionnés.
+- Archive 1.1.0 (35) du 1er décembre construite avec le SDK iOS 27.2 et transmise selon le journal. Contrôler dans App Store Connect la date limite, le groupe externe et la revue. Le nouveau binaire 36 du 29 décembre est compilé et signé. Sa transmission et son traitement restent à vérifier. Voir [la procédure de distribution](../reference/betas.md).
 - `ITSAppUsesNonExemptEncryption` à `false`. Suppression de compte dans l'app. Signalement et blocage.
 
-## Étapes
+## Contrôles de publication à rejouer sur le candidat
 
 | N° | Action | Qui | Vérification |
 | --- | --- | --- | --- |
@@ -20,9 +20,9 @@ Application `coach.tartan.app`, iPhone seul, version 1.1.0, Expo 55. Textes et f
 | I3 | Rendre les flux Maestro non conditionnels (T09) | Agent | Échec si aucune séance |
 | I4 | Compléter les captures, dont l'analyse vidéo ([procédure](../exploitation/captures.md)) | Agent | `pnpm captures --store` |
 | I5 | Confirmer la clé APNs par un vrai push sur TestFlight | Fondateur, agent | Notification reçue, lien vers la bonne séance |
-| I6 | Lever le plafond Mux (W6) | Fondateur | Un relecteur peut filmer |
+| I6 | Vérifier l’envoi vidéo du compte de revue | Fondateur | Un relecteur peut filmer |
 | I7 | Vérifier le compte de revue : le coach de démonstration en offre Coach, un second coach de réserve | Fondateur | Connexion par mot de passe, planificateur visible |
-| I8 | Reconstruire depuis le commit validé | Agent : `eas build --profile production --platform ios`, ou en local si EAS échoue | Numéro de build supérieur à 12 |
+| I8 | Reconstruire depuis le commit validé | Agent avec le profil `beta` pour TestFlight, `production` pour la sortie publique | Numéro de build supérieur à 12 |
 | I9 | Envoyer sur TestFlight, recette physique ([section 6](../tests/recette-reelle.md)) | Fondateur | Toutes les cases cochées |
 | I10 | Téléphone public et statut de commerçant dans App Store Connect | Fondateur | Accepté par Apple |
 | I11 | Publier App Privacy | Fondateur | Déclaration publiée |

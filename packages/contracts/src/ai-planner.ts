@@ -588,6 +588,8 @@ export const plannerProposalResponse = z.object({
   state: z.enum(["processing", "clarification", "proposal", "failed", "committed"]),
   clarificationCount: z.number().int().min(0).max(5),
   // Additif : les ajustements d'une proposition ont leur propre compteur, distinct des précisions.
+  // Les copies restent modifiables à la main. Les anciens serveurs omettent ce champ.
+  adjustmentAvailable: z.boolean().optional(),
   adjustmentCount: z.number().int().min(0).max(5).optional(),
   expiresAt: z.iso.datetime(),
   selection: plannerSelection,

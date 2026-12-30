@@ -30,6 +30,8 @@ Chaque sujet a un seul document. Si deux documents se contredisent, `ETAT.md` l'
 
 | Document                                           | Contenu                                                      |
 | -------------------------------------------------- | ------------------------------------------------------------ |
+| [tests/audit-decembre.md](tests/audit-decembre.md) | Audit du 29 décembre 2026, parcours par rôle, preuves, priorités et décision de diffusion |
+| [tests/recette-lancement-testeurs.md](tests/recette-lancement-testeurs.md) | Historique du candidat de novembre |
 | [tests/README.md](tests/README.md)                 | Commandes, couverture par fonction, pièges                   |
 | [tests/comptes.md](tests/comptes.md)               | Obtenir chaque rôle et chaque offre pour tester              |
 | [tests/automatisation.md](tests/automatisation.md) | Les tests à écrire, classés par risque, avec critères de fin |
@@ -58,6 +60,7 @@ Chaque sujet a un seul document. Si deux documents se contredisent, `ETAT.md` l'
 | [reference/planificateur-ia.md](reference/planificateur-ia.md)         | Fonctionnement, quotas, évaluation du planificateur IA                                         |
 | [reference/references-force.md](reference/references-force.md)         | Références de force et rapprochement des exercices                                             |
 | [reference/prescriptions-figees.md](reference/prescriptions-figees.md) | Gel des prescriptions à la publication                                                         |
+| [reference/illustrations-exercices.md](reference/illustrations-exercices.md) | Production et contrôle des illustrations des fiches |
 | [reference/avatars.md](reference/avatars.md)                           | Photo de profil, recadrage, avatars du groupe et animaux, logo de l'espace                     |
 
 ## Comment garder cette documentation juste

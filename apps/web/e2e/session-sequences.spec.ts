@@ -239,6 +239,13 @@ test("deux onglets ne remplacent pas silencieusement la copie locale du construc
   const other = await context.newPage();
   try {
     await other.goto(page.url(), { waitUntil: "networkidle" });
+    // Le second éditeur doit avoir lu la même révision avant la première frappe.
+    // Sinon il propose, à juste titre, de reprendre la première copie au démarrage.
+    const preview = other.getByRole("dialog", { name: "Séance commune" });
+    await other.getByRole("button", { name: m.builder.preview, exact: true }).click();
+    await expect(preview).toBeVisible();
+    await other.keyboard.press("Escape");
+    await expect(preview).toBeHidden();
     await page.getByLabel(m.builder.titleLabel, { exact: true }).fill("Première copie à conserver");
     await expect(page.getByText(m.nativeBuilder.localSaved, { exact: true })).toBeVisible();
     await other.getByLabel(m.builder.titleLabel, { exact: true }).fill("Deuxième copie concurrente");

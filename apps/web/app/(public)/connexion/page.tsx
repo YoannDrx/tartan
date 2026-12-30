@@ -35,9 +35,11 @@ export default async function ConnexionPage({
       title={creating ? m.auth.createTitle : m.auth.signInTitle}
       lead={
         creating
-          ? coachOpen
-            ? w.auth.create.lead(PLANS.discovery.limits.maxAthletes ?? 0)
-            : w.auth.create.leadSolo
+          ? coachOpen && settings.athleteSignupMode === "public"
+            ? w.auth.create.leadBoth
+            : coachOpen
+              ? w.auth.create.lead(PLANS.discovery.limits.maxAthletes ?? 0)
+              : w.auth.create.leadSolo
           : m.auth.signInLead
       }
       scene={<SignInScene />}

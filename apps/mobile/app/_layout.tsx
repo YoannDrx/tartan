@@ -7,7 +7,8 @@ import { Barlow_600SemiBold } from "@expo-google-fonts/barlow/600SemiBold";
 import { BarlowCondensed_600SemiBold } from "@expo-google-fonts/barlow-condensed/600SemiBold";
 import { BarlowCondensed_700Bold } from "@expo-google-fonts/barlow-condensed/700Bold";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
-import { tokens } from "@tartan/design-tokens";
+import { ReducedMotionContext, useSystemReducedMotion } from "../src/lib/reduced-motion";
+import { motion, tokens } from "@tartan/design-tokens";
 import { useFonts } from "expo-font";
 import { Stack, usePathname, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -78,6 +79,7 @@ const AuthGuard = () => {
 
 export default function RootLayout() {
   const theme = useWorkTheme();
+  const reduced = useSystemReducedMotion();
   const worldContent = (world: WorldName) => ({
     contentStyle: { backgroundColor: palettes[themedWorld(world, theme)].bg },
   });
@@ -127,39 +129,41 @@ export default function RootLayout() {
         dehydrateOptions: { shouldDehydrateQuery: shouldPersistQuery },
       }}
     >
-      <SafeAreaProvider>
-        <SessionEffects />
-        <AuthGuard />
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: palettes[themedWorld("work", theme)].bg },
-            // La transition d'une rubrique à l'autre reste franche : 200 ms, sans en-tête animé.
-            animation: "simple_push",
-            animationDuration: 200,
-          }}
-        >
-          <Stack.Screen name="index" />
-          <Stack.Screen name="(auth)" options={worldContent("piste")} />
-          <Stack.Screen name="(athlete)" options={{ animation: "none" }} />
-          <Stack.Screen name="(coach)" options={{ animation: "none" }} />
-          <Stack.Screen name="i/[token]" options={{ gestureEnabled: false, ...worldContent("piste") }} />
-          <Stack.Screen
-            name="session/[id]"
-            options={{ gestureEnabled: false, contentStyle: { backgroundColor: scene.card } }}
-          />
-          <Stack.Screen name="video/[id]" options={{ contentStyle: { backgroundColor: scene.card } }} />
-          <Stack.Screen name="capture" options={{ contentStyle: { backgroundColor: scene.card } }} />
-          <Stack.Screen name="session-builder/[id]" options={worldContent("work")} />
-          <Stack.Screen name="coach-session/[id]" options={worldContent("work")} />
-          <Stack.Screen name="settings/index" options={worldContent("work")} />
-          <Stack.Screen name="invite" />
-          <Stack.Screen name="athletes/index" options={worldContent("work")} />
-          <Stack.Screen name="athletes/[id]" options={worldContent("work")} />
-          <Stack.Screen name="exercise/[id]" options={worldContent("work")} />
-        </Stack>
-        <UpdateGate />
-      </SafeAreaProvider>
+      <ReducedMotionContext.Provider value={reduced}>
+        <SafeAreaProvider>
+          <SessionEffects />
+          <AuthGuard />
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: palettes[themedWorld("work", theme)].bg },
+              // La transition d'une rubrique à l'autre reste franche : 200 ms, sans en-tête animé.
+              animation: reduced === false ? "simple_push" : "none",
+              animationDuration: motion.duration.base,
+            }}
+          >
+            <Stack.Screen name="index" />
+            <Stack.Screen name="(auth)" options={worldContent("piste")} />
+            <Stack.Screen name="(athlete)" options={{ animation: "none" }} />
+            <Stack.Screen name="(coach)" options={{ animation: "none" }} />
+            <Stack.Screen name="i/[token]" options={{ gestureEnabled: false, ...worldContent("piste") }} />
+            <Stack.Screen
+              name="session/[id]"
+              options={{ gestureEnabled: false, contentStyle: { backgroundColor: scene.card } }}
+            />
+            <Stack.Screen name="video/[id]" options={{ contentStyle: { backgroundColor: scene.card } }} />
+            <Stack.Screen name="capture" options={{ contentStyle: { backgroundColor: scene.card } }} />
+            <Stack.Screen name="session-builder/[id]" options={worldContent("work")} />
+            <Stack.Screen name="coach-session/[id]" options={worldContent("work")} />
+            <Stack.Screen name="settings/index" options={worldContent("work")} />
+            <Stack.Screen name="invite" />
+            <Stack.Screen name="athletes/index" options={worldContent("work")} />
+            <Stack.Screen name="athletes/[id]" options={worldContent("work")} />
+            <Stack.Screen name="exercise/[id]" options={worldContent("work")} />
+          </Stack>
+          <UpdateGate />
+        </SafeAreaProvider>
+      </ReducedMotionContext.Provider>
     </PersistQueryClientProvider>
   );
 }

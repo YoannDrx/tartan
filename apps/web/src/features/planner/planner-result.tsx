@@ -767,7 +767,9 @@ export function PlannerResult({
               onProbable={resolveProbable}
             />
           ))}
-          {drafts && !complete.length ? (
+          {drafts && !complete.length && proposal.adjustmentAvailable === false ? (
+            <p className="text-soft">{m.aiPlanner.screen.manualAdjustment}</p>
+          ) : drafts && !complete.length ? (
             <Fold title={t.adjust} detail={t.adjustCount(adjustments, PLANNER_MAX_ADJUSTMENTS)}>
               {adjustments < PLANNER_MAX_ADJUSTMENTS ? (
                 <form

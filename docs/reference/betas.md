@@ -4,6 +4,21 @@ Lots 5 (TestFlight externe) et 7 (test fermé Google Play) du plan du 15 novembr
 
 Ce qui revient au fondateur : envoyer la bêta à la revue d'Apple, créer le compte Play (D-U-N-S), saisir les mots de passe de revue, inviter les testeurs, accepter les conditions des deux stores.
 
+## Diffuser une bêta privée
+
+État du 29 décembre dans [l’audit](../tests/audit-decembre.md). **Ne pas diffuser le lien commun tant que la version qui gère la connexion n’est pas déployée et vérifiée.** Une installation donne accès au logiciel. Pour rejoindre le club, l’athlète accepte séparément son invitation sportive.
+
+1. Identifier le commit, le profil EAS, la version, le numéro et l’empreinte native de chaque candidat. Une modification native impose de reconstruire. Le workflow de publication avec soumission automatique ne sert pas à préparer un simple APK privé.
+2. **Android** — Construire avec `beta-apk`, vérifier paquet, numéro croissant, certificat et empreinte du fichier, puis déposer le candidat dans le stockage privé. Dans Admin › Testeurs, comparer le numéro et la version avant de publier. La publication enregistre la version et met en file des courriels pour les invités Android actifs. Le dépôt seul ne le fait pas. Ne jamais donner l’URL Blob ou EAS au groupe.
+3. **iPhone** — Construire avec `beta`. Dans App Store Connect, vérifier le traitement, la validité, le groupe externe et la revue du build retenu. Vérifier que les références de groupe et de build sur Vercel correspondent à ce choix. Le service `beta-apple.ts` attend `READY_FOR_BETA_TESTING` ou `IN_BETA_TESTING`. Le bouton App Store installe TestFlight. L’invitation Apple donne ensuite accès à Tartan.
+4. **Console** — Sur [Admin › Testeurs](https://app.tartan.coach/admin/testeurs), confirmer sa passkey, inscrire chaque adresse autorisée pour la ou les plateformes choisies. Contrôler l’état des envois et du fournisseur. Le drapeau d’envoi est distinct de la présence d’un APK ou de la validité d’un accès existant. L’accès Play exige en plus un lien de piste configuré et l’autorisation individuelle.
+5. **Choisir le lien** — Après déploiement, « Copier le lien du groupe » donne `https://app.tartan.coach/installation` sans secret. Se connecter avec le compte vérifié qui porte l’adresse invitée. Le serveur recontrôle la session et l’invitation pour le téléchargement. Sans compte, envoyer le lien personnel par canal privé. Son fragment donne accès au destinataire qui le possède. Ne jamais le déposer dans une conversation collective, une capture ou un journal. La révocation retire l’accès aux prochains téléchargements. Elle ne désinstalle pas un APK.
+6. **Essai préalable** — Sur Preview avec données fictives, essayer l’accès autorisé et le retrait. Sur les téléphones du fondateur, vérifier le candidat effectivement proposé, la première ouverture, le lien d’invitation au club, une validation hors ligne suivie d’une seule synchronisation et la mise à jour. Vérifier les associations de domaines. Le clic sur un bouton et le début d’un téléchargement ne prouvent aucune installation.
+
+### Message après feu vert
+
+> Depuis ton téléphone, ouvre https://app.tartan.coach/installation avec l’adresse invitée. Si tu n’as pas encore de compte, utilise le lien personnel reçu par e-mail. Sur iPhone, installe TestFlight puis accepte le mail d’Apple. Sur Android, vérifie la version indiquée avant de l’installer. Dis-moi si tu arrives à ouvrir ta séance et à la valider, et à quelle étape tu bloques. Garde ton lien personnel pour toi.
+
 ## Lot 5 : TestFlight, bêta externe
 
 ### Informations de test (App Store Connect → TestFlight → Informations de test)
@@ -149,15 +164,15 @@ Non collectés : position, contacts, agenda, historique web, achats, information
 | Public cible | 18 ans et plus uniquement ; « Restreindre l'accès aux mineurs » activé |
 | Publicités | Non |
 
-## Vérifié par l'agent le 16 novembre 2026
+## Repères techniques
 
 - `eas.json` : le profil `beta` hérite de la production et vise la piste `alpha` en brouillon.
-- `assetlinks.json` : la route répond 404 tant que `ANDROID_SHA256_FINGERPRINTS` est vide, ce qui est le cas en production (`https://tartan.coach/.well-known/assetlinks.json`, `https://app.tartan.coach/.well-known/assetlinks.json`), puis publie chaque empreinte pour `coach.tartan.app` (`tests/well-known.test.ts`). L'app déclare les liens des deux domaines avec `autoVerify`. À l'étape G8, poser l'empreinte SHA-256 du certificat de signature de Play App Signing, suivie de celle de la clé d'envoi d'EAS (séparées par une virgule) pour que les binaires envoyés hors Play vérifient aussi leurs liens, puis redéployer.
+- `assetlinks.json` : la route répond 404 tant que `ANDROID_SHA256_FINGERPRINTS` est vide, réponse constatée avant la configuration du 29 décembre sur les deux domaines (`https://tartan.coach/.well-known/assetlinks.json`, `https://app.tartan.coach/.well-known/assetlinks.json`), puis publie chaque empreinte pour `coach.tartan.app` (`tests/well-known.test.ts`). L'app déclare les liens des deux domaines avec `autoVerify`. À l'étape G8, poser l'empreinte SHA-256 du certificat de signature de Play App Signing, suivie de celle de la clé d'envoi d'EAS (séparées par une virgule) pour que les binaires envoyés hors Play vérifient aussi leurs liens, puis redéployer.
 
 ## Suspendre les invitations et revenir à un candidat éprouvé
 
 1. Pour suspendre les nouveaux envois, régler `BETA_INVITES_ENABLED=false` sur l’environnement de production Vercel et redéployer le commit de production. Vérifier la version sur `/api/v1/version` et la santé sur `/api/health`. Les liens individuels déjà émis restent utilisables jusqu’à expiration ou révocation. Pour retirer un accès, utiliser la console privée, puis vérifier le retrait du groupe fournisseur.
-2. Pour une première installation Android, restaurer le couple `BETA_APK_PATH` et `BETA_APK_VERSION` du candidat éprouvé et redéployer. Contrôler l’empreinte du fichier servi par le lien privé en recette. Pour un téléphone déjà passé au binaire défectueux, reconstruire la révision éprouvée avec la même signature et un `versionCode` supérieur à celui déjà installé. Cette mise à jour préserve les données locales de l’application. [Gestion des versions Android](https://developer.android.com/studio/publish/versioning)
+2. Sur Android, `currentApk()` privilégie toujours la publication en base au numéro le plus élevé. Le repli par `BETA_APK_PATH`, `BETA_APK_VERSION` et `BETA_APK_BASE_BUILD` sert uniquement avant la première publication. Ensuite, publier un correctif signé au numéro supérieur, y compris pour les nouvelles installations. Contrôler l’empreinte du fichier servi par le lien privé en recette. Pour un téléphone déjà passé au binaire défectueux, reconstruire la révision éprouvée avec la même signature et un `versionCode` supérieur à celui déjà installé. Cette mise à jour préserve les données locales de l’application. [Gestion des versions Android](https://developer.android.com/studio/publish/versioning)
 3. Pour iOS, choisir dans le groupe TestFlight un build encore valide et autorisé au test externe, puis faire correspondre `BETA_ASC_BUILD_ID` à ce build. Contrôler l’état de la revue et l’accès du groupe avant de reprendre les invitations.
 4. Pour une mise à jour JavaScript ou des images, relever le groupe de mise à jour éprouvé, son canal et ses empreintes iOS et Android. Refaire publier ce groupe sur la branche `beta` avec `eas update:republish --group <groupe-éprouvé>`. Les appareils recevront la correction lorsqu’ils pourront la télécharger. Vérifier les deux empreintes et l’ouverture d’une séance hors ligne. [Retour à une mise à jour Expo](https://docs.expo.dev/eas-update/debug/)
 

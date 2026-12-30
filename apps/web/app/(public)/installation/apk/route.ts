@@ -1,9 +1,10 @@
 import { get } from "@vercel/blob";
 import type { NextRequest } from "next/server";
+import { installationToken } from "../token";
 import { env } from "@/lib/env";
 import { betaAccess, recordBetaEvent } from "@/server/beta-testers.service";
 export async function GET(request: NextRequest) {
-  const token = request.cookies.get("tartan_beta")?.value ?? "";
+  const token = await installationToken(request);
   const allowed = await betaAccess(token);
   const headers = {
     "Cache-Control": "private, no-store",

@@ -12,11 +12,13 @@ Source unique : `packages/domain/src/plans.ts`, et `packages/domain/src/ai-plann
 | Coach | 19 € / 190 € | 30 | Illimités | 2 | 100 | 1 an | 30 propositions, 60 min de dictée |
 | Club | 59 € / 590 € | Illimités | Illimités | Illimités | 500 | 3 ans | 150 propositions, 300 min de dictée |
 
+L’espace personnel gratuit est distinct des offres de coach. Il prévoit quatre vidéos, cinq propositions et dix minutes de dictée par mois. En club, les vidéos envoyées par chaque athlète ont leur propre quota mensuel, huit en Découverte et vingt en Coach ou Club.
+
 Essai de 14 jours au premier abonnement d'un espace. Les athlètes ne paient jamais. TVA non applicable (art. 293 B), seuil de franchise à faire confirmer par un comptable : le CA de l'année est visible dans la console.
 
 ## Portes de l'ouverture
 
-Les inscriptions restent fermées jusqu'à la décision du fondateur. Depuis le 13 novembre, les lots F1 à F7 du plan web précèdent l'ouverture. Le fondateur souhaite différer le médiateur et conserve la clé OpenAI actuelle : ces réserves restent visibles, elles ne sont pas des contrôles réussis.
+Le fondateur a ouvert les inscriptions coach et autonome le 23 novembre 2026. L’API publique propose toujours ces deux parcours au 29 décembre. La décision commerciale et les essais de paiement restent séparés. Depuis le 13 novembre, les lots F1 à F7 du plan web précèdent l'ouverture. Le fondateur souhaite différer le médiateur et conserve la clé OpenAI actuelle : ces réserves restent visibles, elles ne sont pas des contrôles réussis.
 
 | # | Condition | Qui |
 | --- | --- | --- |

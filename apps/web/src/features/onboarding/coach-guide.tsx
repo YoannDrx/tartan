@@ -3,7 +3,7 @@
 import type { CoachOptionalStepKeyValue, CoachStepKeyValue, OnboardingResponse } from "@tartan/contracts";
 import { m } from "@tartan/i18n";
 import { w } from "@tartan/i18n/web";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -182,6 +182,7 @@ const OptionalSteps = ({ steps, folded }: { steps: GuideData["optionalSteps"]; f
 // chaque étape faisable sur place ou à un lien. Refermable sur le suivi ; toujours entière sur la page des premiers pas.
 export const CoachGuide = ({ data, place }: { data: GuideData; place: "suivi" | "page" }) => {
   const router = useRouter();
+  const [expanded, setExpanded] = useState(place === "page");
   const [hidden, setHidden] = useState(false);
   const [invite, setInvite] = useState<"link" | "qr" | null>(null);
   const close = useAction(updateOnboardingAction, {
@@ -204,12 +205,12 @@ export const CoachGuide = ({ data, place }: { data: GuideData; place: "suivi" | 
 
   return (
     <section aria-labelledby="demarrer" className="on-card overflow-hidden rounded-card bg-card">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 pt-4">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 pt-3">
         {/* Le tour de piste sur son bout de piste : les lignes blanches se lisent sur l'encre comme sur la craie. */}
         <span className="tartan-band shrink-0 rounded-button px-2 py-2.5">
           <TrackLap value={data.progress.done / data.progress.total} label={lap} className="block w-14 tablet:w-20" />
         </span>
-        <div className="flex min-w-32 flex-1 flex-col">
+        <div className="flex min-w-24 flex-1 flex-col">
           <h2 id="demarrer" className="t-h2">
             {m.home.guidedTitle}
           </h2>
@@ -219,6 +220,7 @@ export const CoachGuide = ({ data, place }: { data: GuideData; place: "suivi" | 
           <Button
             size="sm"
             variant="quiet"
+            className="w-11 px-0"
             aria-label={t.closeLabel}
             disabled={close.isPending}
             onClick={() => {
@@ -226,7 +228,7 @@ export const CoachGuide = ({ data, place }: { data: GuideData; place: "suivi" | 
               close.execute({ dismissed: true });
             }}
           >
-            {t.close}
+            <X aria-hidden className="size-5" />
           </Button>
         ) : data.dismissedAt ? (
           <Button
@@ -240,65 +242,79 @@ export const CoachGuide = ({ data, place }: { data: GuideData; place: "suivi" | 
           </Button>
         ) : null}
       </div>
-      <ol className="mt-2 divide-y divide-card-line">
-        {data.steps.map((step, index) => {
-          const current = step.key === next;
-          return (
-            <li
-              key={step.key}
-              aria-current={current ? "step" : undefined}
-              className={cn("flex flex-col gap-3 px-4 py-3", current && "bg-card-raised")}
-            >
-              <div className="flex items-start gap-4">
-                {step.done ? (
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
-                    <Check aria-hidden className="size-5" strokeWidth={3} />
-                  </span>
-                ) : (
-                  <LaneNumber n={index + 1} className="w-8 text-[32px]" />
-                )}
-                <div className="flex min-w-0 flex-1 flex-col gap-2">
-                  <div className="flex flex-col">
-                    <span className={cn("flex flex-wrap items-center gap-2 font-semibold", step.done && "text-soft")}>
-                      {m.firstSteps.steps[step.key]}
-                      {step.done ? <span className="sr-only">{t.done}</span> : null}
-                      {current ? <Chip tone="brand">{t.next}</Chip> : null}
+      {place === "suivi" && (
+        <button
+          type="button"
+          className="flex min-h-11 w-full items-center justify-between gap-2 px-4 py-2 text-left font-semibold text-ctx-link hover:bg-card-raised"
+          aria-expanded={expanded}
+          aria-controls="etapes-demarrage"
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? m.account.firstSteps.fold : m.account.firstSteps.expand}
+          <ChevronDown aria-hidden className={cn("size-5 shrink-0", expanded && "rotate-180")} />
+        </button>
+      )}
+      <div id="etapes-demarrage" hidden={!expanded}>
+        <ol className="mt-2 divide-y divide-card-line">
+          {data.steps.map((step, index) => {
+            const current = step.key === next;
+            return (
+              <li
+                key={step.key}
+                aria-current={current ? "step" : undefined}
+                className={cn("flex flex-col gap-3 px-4 py-3", current && "bg-card-raised")}
+              >
+                <div className="flex items-start gap-4">
+                  {step.done ? (
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
+                      <Check aria-hidden className="size-5" strokeWidth={3} />
                     </span>
+                  ) : (
+                    <LaneNumber n={index + 1} className="w-8 text-[32px]" />
+                  )}
+                  <div className="flex min-w-0 flex-1 flex-col gap-2">
+                    <div className="flex flex-col">
+                      <span className={cn("flex flex-wrap items-center gap-2 font-semibold", step.done && "text-soft")}>
+                        {m.firstSteps.steps[step.key]}
+                        {step.done ? <span className="sr-only">{t.done}</span> : null}
+                        {current ? <Chip tone="brand">{t.next}</Chip> : null}
+                      </span>
+                      {!step.done ? (
+                        <span className="t-caption max-w-prose font-normal text-soft">{t.steps[step.key].detail}</span>
+                      ) : null}
+                    </div>
                     {!step.done ? (
-                      <span className="t-caption max-w-prose font-normal text-soft">{t.steps[step.key].detail}</span>
+                      <div>
+                        <StepActions step={step.key} data={data} invite={invite} setInvite={setInvite} />
+                      </div>
                     ) : null}
                   </div>
-                  {!step.done ? (
-                    <div>
-                      <StepActions step={step.key} data={data} invite={invite} setInvite={setInvite} />
-                    </div>
-                  ) : null}
                 </div>
-              </div>
-              {data.group &&
-              ((step.key === "invite" && invite === "link") || (step.key === "validate" && invite === "qr")) ? (
-                <div className="pl-12">
-                  <InvitePanel groupId={data.group.id} groupName={data.group.name} qrOpen={invite === "qr"} />
-                </div>
-              ) : null}
-            </li>
-          );
-        })}
-      </ol>
-      <OptionalSteps steps={data.optionalSteps} folded={place === "suivi"} />
-      {place === "suivi" ? (
-        <div className="flex flex-col border-t border-card-line px-4 py-3">
-          <Link href={FIRST_STEPS_PATH} className={cn(linkClass, "inline-flex min-h-11 items-center")}>
-            {t.all}
-          </Link>
-          {/* Tant qu'aucun athlète n'a validé, voir Tartan rempli aide à savoir ce qu'on va proposer au groupe. */}
-          {DEMO_SPACE_ENABLED && !data.steps.find((step) => step.key === "validate")?.done ? (
-            <Link href={DEMO_SPACE_PATH} className={cn(linkClass, "inline-flex min-h-11 items-center")}>
-              {w.demoSpace.intro.cardLink}
+                {data.group &&
+                ((step.key === "invite" && invite === "link") || (step.key === "validate" && invite === "qr")) ? (
+                  <div className="pl-12">
+                    <InvitePanel groupId={data.group.id} groupName={data.group.name} qrOpen={invite === "qr"} />
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
+        <OptionalSteps steps={data.optionalSteps} folded={place === "suivi"} />
+        {place === "suivi" ? (
+          <div className="flex flex-col border-t border-card-line px-4 py-3">
+            <Link href={FIRST_STEPS_PATH} className={cn(linkClass, "inline-flex min-h-11 items-center")}>
+              {t.all}
             </Link>
-          ) : null}
-        </div>
-      ) : null}
+            {/* Tant qu'aucun athlète n'a validé, voir Tartan rempli aide à savoir ce qu'on va proposer au groupe. */}
+            {DEMO_SPACE_ENABLED && !data.steps.find((step) => step.key === "validate")?.done ? (
+              <Link href={DEMO_SPACE_PATH} className={cn(linkClass, "inline-flex min-h-11 items-center")}>
+                {w.demoSpace.intro.cardLink}
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 };

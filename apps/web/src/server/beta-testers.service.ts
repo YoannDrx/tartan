@@ -110,12 +110,30 @@ export async function changeBeta(
     });
   });
 }
+// L'adresse commune du groupe n'accorde aucun droit. Seul le compte vérifié peut
+// retrouver son invitation, sans accepter d'adresse ni d'identifiant du navigateur.
+export async function accountBetaToken(actor: Actor | null, now = new Date()) {
+  if (!actor) return null;
+  const user = await prisma.user.findUnique({
+    where: { id: actor.userId, emailVerified: true, suspendedAt: null },
+    select: { email: true },
+  });
+  if (!user) return null;
+  const row = await prisma.betaTester.findUnique({
+    where: { email: user.email.toLowerCase(), revokedAt: null, expiresAt: { gt: now } },
+    select: { tokenId: true },
+  });
+  return row ? deriveToken(PURPOSE, row.tokenId) : null;
+}
+
 export async function betaAccess(token: string, now = new Date()) {
   if (token.length > 100 || !tokenMatches(PURPOSE, token)) return null;
   const row = await prisma.betaTester.findUnique({ where: { tokenId: idFromToken(token)! } });
   if (!row || !live(row, now) || row.tokenHash !== sha256(token)) return null;
   const apk = await currentApk();
   return {
+    iosRequested: row.ios,
+    androidRequested: row.android,
     ios: ready(row, "ios", Boolean(apk)),
     android: ready(row, "android", Boolean(apk)),
     play: ready(row, "play", Boolean(apk)),

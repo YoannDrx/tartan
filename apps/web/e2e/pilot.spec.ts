@@ -248,7 +248,7 @@ test.describe("toutes tailles d'écran", () => {
 
     // Le visiteur qui veut créer son espace trouve une page qui le dit.
     await page.getByRole("link", { name: "Créer mon espace coach" }).first().click();
-    await expect(page.getByRole("heading", { name: "Crée ton espace coach" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: m.auth.createTitle })).toBeVisible();
   });
 
   test("le site public ne parle plus de mineurs", async ({ page }) => {

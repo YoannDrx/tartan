@@ -52,17 +52,37 @@ export const admin = {
     playRemoved: "Confirmer le retrait dans Play",
     playPendingRemoval: "Retrait du groupe Play à confirmer",
     install: "Installer Tartan",
+    groupTitle: "Lien du groupe",
+    groupCopy: "Copier le lien du groupe",
+    groupHint:
+      "Partage ce lien après avoir invité chaque adresse. Chacun se connecte avec son compte vérifié. Le lien personnel fonctionne aussi sans compte.",
+    groupLead: "Tu fais partie du groupe de test ? Connecte-toi avec l’adresse invitée pour retrouver ta version.",
+    groupSignIn: "Me connecter pour installer Tartan",
+    groupCheck: "Retrouver mon invitation",
+    groupAccount: "Utilise le compte qui a reçu l’invitation au test.",
+    noAccount: "Sans compte Tartan, ouvre le lien personnel reçu par e-mail sur ce téléphone.",
+    unavailableAccount:
+      "Aucune invitation active pour ce compte. Vérifie ton adresse ou demande au coach de t’inviter au test.",
+    refresh: "Vérifier à nouveau",
+    waiting:
+      "Ton invitation est active. Ta version n’est pas encore disponible. Reviens ici après confirmation du coach.",
+    iosPending: "Ton accès iPhone est en attente. Apple t’enverra une invitation séparée.",
+    androidPending: "La version Android n’est pas encore disponible.",
+    build: (version: string, build: number) => (build ? `Version ${version} · n° ${build}` : `Version ${version}`),
+    appleInvite: "Ouvre ensuite l’e-mail de TestFlight sur cet iPhone et accepte l’invitation à tester Tartan.",
+
     subject: "Ton invitation à tester Tartan",
     intro: "Ton accès de test est prêt. Ouvre ton lien personnel sur le téléphone où tu veux installer Tartan.",
-    iosHelp: "Sur ton iPhone, installe TestFlight puis ouvre l’invitation nominative envoyée par Apple à ton adresse.",
+    iosHelp: "Installe d’abord TestFlight depuis l’App Store.",
     androidHelp:
       "Sur Android, télécharge l’APK puis ouvre le fichier. Si Android le demande, autorise cette installation pour ton navigateur. Pour une mise à jour, garde la version déjà installée.",
     apk: (version: string) => `Télécharger Tartan ${version} pour Android`,
     play: "Rejoindre le test sur Google Play",
-    unavailable: "Ce lien est expiré, révoqué ou incomplet. Demande une nouvelle invitation.",
+    unavailable:
+      "Ce lien est incomplet ou n’est plus valide. Ouvre le dernier e-mail reçu ou demande une nouvelle invitation.",
     empty: "Aucun testeur dans cette liste.",
     active: "Invitation enregistrée.",
-    testflight: "Ouvrir TestFlight",
+    testflight: "Voir TestFlight sur l’App Store",
     disabled: "Les nouveaux envois sont suspendus.",
     tracking:
       "Dans cette bêta, Tartan relève l’ouverture du lien, le téléchargement demandé et, après connexion avec l’adresse invitée, le modèle du téléphone et les versions du système et de l’application.",
@@ -70,10 +90,10 @@ export const admin = {
     copy: "Copier le lien personnel",
     opened: "Invitation ouverte",
     downloaded: "Téléchargement Android commencé",
-    appleOpened: "Lien TestFlight ouvert",
+    appleOpened: "Fiche TestFlight ouverte",
     firstSeen: "Première utilisation",
     lastSeen: "Dernière utilisation",
-    suggested: (platform: string) => `Sur ce téléphone, choisis ${platform}.`,
+
     publish: "Publier l’APK vérifié et prévenir les testeurs Android",
     candidate: "APK préparé",
     latest: "APK publié",
